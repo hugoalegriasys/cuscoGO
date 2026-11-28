@@ -48,4 +48,18 @@ return [
         'base_url' => env('IOT_SENSOR_BASE_URL', 'https://iot.cuscogo.local/api'),
     ],
 
+    /*
+     |--------------------------------------------------------------------------
+     | Sensor de aforo de sitios (CUS-01)
+     |--------------------------------------------------------------------------
+     | El driver simulated mantiene deterministas la pantalla y Cypress sin
+     | depender de un proveedor externo; con SENSOR_DRIVER=http se usa el
+     | adaptador HttpSiteSensor. SENSOR_URL manda sobre IOT_SENSOR_BASE_URL
+     | (CUS-06) para reutilizar una sola URL base configurable.
+     */
+    'aforo_sensor' => [
+        'driver' => env('SENSOR_DRIVER', 'simulated'),
+        'base_url' => env('SENSOR_URL', env('IOT_SENSOR_BASE_URL', 'https://iot.cuscogo.local/api')),
+    ],
+
 ];

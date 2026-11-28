@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Api\SitioAforoController;
 use App\Http\Controllers\CercaniaController;
 use App\Http\Controllers\DisponibilidadController;
 use App\Http\Controllers\TelemetriaController;
@@ -26,3 +27,10 @@ Route::match(['get', 'post'], '/sitios/cercanos', [CercaniaController::class, 'b
 Route::get('/sitios/{sitio}/telemetria', [TelemetriaController::class, 'showApi'])
     ->whereNumber('sitio')
     ->name('api.sitios.telemetria');
+
+/*
+ * CUS-01: {sitioId} es un slug (machu-picchu), por eso no se aplica
+ * whereNumber() como en la telemetría de CUS-06.
+ */
+Route::get('/sitios/{sitioId}/aforo', [SitioAforoController::class, 'show'])
+    ->name('api.sitios.aforo');
