@@ -219,7 +219,7 @@ Resultado de ejecución: **5/5 passing**.
 - API: `200` con las 12 claves de respuesta para `10:00`/`09:00–17:00`; `422` para `25:00`, para `18:00–09:00` y para sitio sin horario.
 - Integración y sitios: resolución del servicio desde el contenedor, `sitios.verificar` con hora enviada y con hora actual, borrado lógico y `404` para sitios inexistentes o eliminados.
 
-Resultado global actual de la suite completa: **164 pruebas PHPUnit passing (477 assertions)** y **17/17 escenarios Cypress passing** (4 specs: CUS-03, CUS-04, CUS-05 y CUS-06), más `npm run build` exitoso. CUS-03 aporta los 5 escenarios E2E de esta sección y sus pruebas unitarias, feature e integración.
+Resultado global actual de la suite completa: **171 pruebas PHPUnit passing (502 assertions)** y **17/17 escenarios Cypress passing** (4 specs: CUS-03, CUS-04, CUS-05 y CUS-06), más `npm run build` exitoso. CUS-03 aporta los 5 escenarios E2E de esta sección y sus pruebas unitarias, feature e integración.
 
 ## 7. Casos de prueba para Jira
 

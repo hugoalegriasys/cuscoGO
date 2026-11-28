@@ -181,7 +181,7 @@ php artisan serve
 npx cypress run
 ```
 
-CUS-06 aporta 10 pruebas PHPUnit y 4 pruebas Cypress. La suite completa incluye CUS-01 a CUS-06: `php artisan test` ejecuta 164 pruebas con SQLite `:memory:` y `CACHE_STORE=array`; Cypress usa la base sembrada del servidor local en `127.0.0.1:8000`.
+CUS-06 aporta 10 pruebas PHPUnit y 4 pruebas Cypress. La suite completa incluye CUS-01 a CUS-06: `php artisan test` ejecuta 171 pruebas con 502 assertions, SQLite `:memory:` y `CACHE_STORE=array`; Cypress usa la base sembrada del servidor local en `127.0.0.1:8000`.
 
 ## 7. Casos de prueba funcionales para QA / Jira
 

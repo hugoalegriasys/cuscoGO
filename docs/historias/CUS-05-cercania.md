@@ -290,8 +290,8 @@ No se crearon suites separadas de contrato OpenAPI, rendimiento/carga ni pruebas
 
 ### 6.4 Resultado global verificado
 
-- **PHPUnit:** 154 pruebas passing, 435 assertions (incluye 7 unitarias y 9 de integración de CUS-05).
-- **Cypress:** 13/13 escenarios passing (5 de CUS-03, 4 de CUS-04 y 4 de CUS-05).
+- **PHPUnit:** 171 pruebas passing, 502 assertions (incluye 7 unitarias y 9 de integración de CUS-05).
+- **Cypress:** 17/17 escenarios passing (5 de CUS-03, 4 de CUS-04, 4 de CUS-05 y 4 de CUS-06).
 - **Calidad/compilación:** Pint limpio en los archivos de CUS-05 y `npm run build` exitoso sin advertencias de Tailwind CSS v4.
 
 ## 7. Casos de prueba funcionales para QA / Jira
