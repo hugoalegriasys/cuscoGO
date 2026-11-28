@@ -3,117 +3,142 @@
 @section('titulo', 'Sitios Patrimoniales · cuscoGO')
 
 @section('contenido')
-    <header class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-stone-900">Sitios Patrimoniales</h1>
-            <p class="mt-1 text-sm text-stone-500">
-                Consulte el estado de operatividad de cada sitio según la hora actual y su horario de atención.
-            </p>
+    <header class="relative mb-8 overflow-hidden rounded-2xl border border-stone-200/80 bg-surface-container-lowest shadow-sm">
+        <div class="grid w-full grid-cols-1 md:grid-cols-[1.65fr_1fr]">
+            <div class="relative z-10 px-6 py-7 sm:px-9 sm:py-9">
+                <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">CUS-03 · Catálogo de patrimonio</p>
+                <h1 class="mt-3 max-w-3xl text-left font-headline-lg text-headline-lg tracking-tight text-on-surface">Sitios Patrimoniales</h1>
+                <p class="mt-2 max-w-2xl font-body-lg text-body-lg leading-relaxed text-on-surface-variant/90">
+                    Consulta el estado de operatividad de cada sitio según la hora actual y su horario de atención.
+                </p>
+            </div>
+            <div class="relative min-h-32 overflow-hidden bg-gradient-to-br from-primary via-primary-container to-surface-container md:min-h-44">
+                <img src="{{ asset('images/machu-picchu-3.jpg') }}" alt="Panorama de Machu Picchu y el Valle Sagrado" class="absolute inset-0 h-full w-full object-cover opacity-90" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/45 to-primary/25 mix-blend-multiply"></div>
+                <div class="absolute bottom-3 right-4 rounded-full bg-surface/85 px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary backdrop-blur-sm">Cusco · Patrimonio vivo</div>
+            </div>
         </div>
+    </header>
+
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-body-sm text-body-sm text-on-surface-variant">
+            <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-surface-container-lowest px-3 py-1.5 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-container opacity-60"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-primary-container"></span>
+                </span>
+                @if ($sitios->isEmpty())
+                    Catálogo vacío
+                @else
+                    <span class="font-semibold text-on-surface">{{ $sitios->count() }}</span> sitio(s) patrimonial(es)
+                @endif
+            </span>
+            <span>Evaluado a las <span class="font-mono font-semibold tabular-nums text-on-surface">{{ now()->format('H:i') }}</span> (hora del servidor)</span>
+        </div>
+
         <a
             href="{{ route('sitios.create') }}"
-            class="inline-flex items-center gap-2 self-start rounded-md bg-amber-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-700/90 transition-colors"
+            class="group inline-flex items-center justify-center gap-2 self-start rounded-xl bg-primary px-5 py-3 font-label-md text-label-md uppercase tracking-wider text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md hover:shadow-primary/20"
         >
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
             </svg>
             Registrar sitio
+            <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
         </a>
-    </header>
+    </div>
 
     @if ($sitios->isEmpty())
-        <div class="rounded-xl border-2 border-dashed border-stone-300 bg-white p-10 text-center">
-            <svg class="mx-auto h-12 w-12 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.113l.79-.94m0 0L9.75 3.75 12 3l2.25.75 3.28 2.56.79.94a3.004 3.004 0 0 1-.62 4.115"/>
-            </svg>
-            <h2 class="mt-3 text-lg font-semibold text-stone-700">Aún no hay sitios patrimoniales registrados</h2>
-            <p class="mt-1 text-sm text-stone-500">Registre el primer sitio para habilitar la consulta de operatividad.</p>
-            <a href="{{ route('sitios.create') }}" class="mt-4 inline-flex rounded-md bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700/90 transition-colors">
-                Registrar el primer sitio
-            </a>
-        </div>
+        <section class="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-surface-container-lowest p-10 text-center shadow-sm sm:p-14">
+            <img src="{{ asset('images/sacsayhuaman.jpg') }}" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-10 mix-blend-multiply" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="relative z-10 flex w-full flex-col items-center">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/10 bg-surface-container-lowest text-primary shadow-[0_10px_30px_-18px_rgba(1,54,38,0.6)]">
+                    <span class="material-symbols-outlined text-[28px]">account_balance</span>
+                </div>
+                <h2 class="mt-4 font-headline-sm text-headline-sm text-on-surface">Aún no hay sitios patrimoniales registrados</h2>
+                <p class="mx-auto mt-2 max-w-sm font-body-sm text-body-sm leading-relaxed text-on-surface-variant/90">Registre el primer sitio para habilitar la consulta de operatividad.</p>
+                <a href="{{ route('sitios.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-label-md text-label-md uppercase tracking-wider text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md">
+                    Registrar el primer sitio
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </a>
+            </div>
+        </section>
     @else
-        <p class="mb-4 text-sm text-stone-500">
-            Se muestran <span class="font-semibold text-stone-700">{{ $sitios->count() }}</span>
-            sitio(s) patrimonial(es). Estado actual evaluado a las
-            <span class="font-semibold text-stone-700">{{ now()->format('H:i') }}</span>
-            (hora del servidor).
-        </p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             @foreach ($sitios as $sitio)
                 @php
                     $estado = $estados[$sitio->getKey()] ?? null;
 
                     $clasesInsignia = match ($estado?->estado) {
-                        'abierto' => 'bg-green-100 text-green-800 ring-1 ring-green-400',
-                        'cerrado' => 'bg-red-100 text-red-800 ring-1 ring-red-400',
-                        'inactivo' => 'bg-stone-200 text-stone-700 ring-1 ring-stone-400',
-                        default => 'bg-amber-100 text-amber-800 ring-1 ring-amber-400',
+                        'abierto' => 'bg-primary-fixed/60 text-primary ring-1 ring-primary/20',
+                        'cerrado' => 'bg-secondary-fixed text-secondary ring-1 ring-secondary/20',
+                        'inactivo' => 'bg-surface-container text-on-surface-variant ring-1 ring-outline-variant',
+                        default => 'bg-surface-container text-on-surface-variant ring-1 ring-outline-variant',
                     };
 
                     $clasesPunto = match ($estado?->estado) {
-                        'abierto' => 'bg-green-500',
-                        'cerrado' => 'bg-red-500',
-                        'inactivo' => 'bg-stone-500',
-                        default => 'bg-amber-500',
+                        'abierto' => 'bg-primary-container',
+                        'cerrado' => 'bg-secondary',
+                        'inactivo' => 'bg-outline',
+                        default => 'bg-outline',
                     };
                 @endphp
 
-                <article class="flex flex-col rounded-xl border border-stone-200 bg-white shadow-sm overflow-hidden">
-                    <div class="flex-1 p-5">
+                <article class="flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-surface-container-lowest shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(1,54,38,0.35)]">
+                    @include('sitios.partials.imagen', ['sitio' => $sitio])
+
+                    <div class="flex-1 p-6">
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <h2 class="text-lg font-bold text-stone-900 truncate">{{ $sitio->nombre }}</h2>
-                                <p class="mt-0.5 flex items-center gap-1 text-sm text-stone-500">
-                                    <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
-                                    </svg>
+                                <h2 class="truncate font-headline-sm text-headline-sm text-on-surface">{{ $sitio->nombre }}</h2>
+                                <p class="mt-1 flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+                                    <span class="material-symbols-outlined shrink-0 text-[16px] text-secondary">location_on</span>
                                     <span class="truncate">{{ $sitio->direccion }}</span>
                                 </p>
                             </div>
 
-                            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide {{ $clasesInsignia }}">
-                                <span class="h-2 w-2 rounded-full {{ $clasesPunto }}"></span>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest {{ $clasesInsignia }}">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full {{ $clasesPunto }} opacity-60"></span>
+                                    <span class="relative inline-flex h-2 w-2 rounded-full {{ $clasesPunto }}"></span>
+                                </span>
                                 {{ $estado?->estado ?? 'indeterminado' }}
                             </span>
                         </div>
 
                         @if ($sitio->descripcion)
-                            <p class="mt-3 text-sm text-stone-600">{{ $sitio->descripcion }}</p>
+                            <p class="mt-4 font-body-md text-body-md leading-relaxed text-on-surface-variant/90">{{ $sitio->descripcion }}</p>
                         @endif
 
-                        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                            <span class="inline-flex items-center gap-1.5 text-stone-600">
-                                <svg class="h-4 w-4 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-                                </svg>
-                                <span class="font-semibold">{{ $sitio->horarioAtencion() }}</span>
+                        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-body-sm text-body-sm">
+                            <span class="inline-flex items-center gap-2 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+                                <span class="font-mono font-semibold tabular-nums text-on-surface">{{ $sitio->horarioAtencion() }}</span>
                             </span>
-                            <span class="inline-flex items-center gap-1.5 {{ $sitio->activo ? 'text-green-700' : 'text-stone-500' }}">
-                                <span class="h-2 w-2 rounded-full {{ $sitio->activo ? 'bg-green-500' : 'bg-stone-400' }}"></span>
+                            <span class="inline-flex items-center gap-2 {{ $sitio->activo ? 'text-primary' : 'text-on-surface-variant' }}">
+                                <span class="h-2 w-2 rounded-full {{ $sitio->activo ? 'bg-primary-container' : 'bg-outline' }}"></span>
                                 {{ $sitio->activo ? 'Activo' : 'Temporalmente inactivo' }}
                             </span>
                         </div>
 
                         @if ($estado === null)
-                            <p class="mt-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                            <p class="mt-4 rounded-xl border border-[#F0C2AE] bg-[#FDF1EC] px-3 py-2 font-body-sm text-body-sm text-[#8C2F12]">
                                 El horario de atención registrado no es coherente, por lo que no fue posible evaluar el estado.
                             </p>
                         @endif
                     </div>
 
-                    <div class="border-t border-stone-200 p-5">
+                    <div class="border-t border-stone-200/80 bg-surface-container-low/50 px-6 py-5">
                         @include('sitios.partials.verificar', ['sitio' => $sitio, 'estadoInicial' => $estado])
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-end gap-3 border-t border-stone-100 bg-stone-50 px-5 py-3 text-sm">
-                        <a href="{{ route('sitios.show', $sitio) }}" class="font-medium text-amber-800 hover:text-amber-900 hover:underline">Ver detalle</a>
-                        <a href="{{ route('sitios.edit', $sitio) }}" class="font-medium text-stone-600 hover:text-stone-900 hover:underline">Editar</a>
+                    <div class="flex flex-wrap items-center justify-end gap-5 border-t border-stone-200/80 bg-surface-container-low px-6 py-3 font-label-md text-label-md">
+                        <a href="{{ route('sitios.show', $sitio) }}" class="font-medium tracking-wide text-primary transition-colors hover:text-primary-container hover:underline">Ver detalle</a>
+                        <a href="{{ route('sitios.edit', $sitio) }}" class="font-medium tracking-wide text-on-surface-variant transition-colors hover:text-primary hover:underline">Editar</a>
                         <form method="POST" action="{{ route('sitios.destroy', $sitio) }}" onsubmit="return confirm('¿Eliminar el sitio patrimonial &quot;{{ addslashes($sitio->nombre) }}&quot;?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="font-medium text-red-700 hover:text-red-800 hover:underline">Eliminar</button>
+                            <button type="submit" class="font-medium tracking-wide text-secondary transition-colors hover:text-secondary/80 hover:underline">Eliminar</button>
                         </form>
                     </div>
                 </article>

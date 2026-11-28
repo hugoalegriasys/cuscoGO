@@ -31,14 +31,23 @@
 
     <main class="min-h-[calc(100vh-80px)] w-full bg-surface pt-20">
         <div class="mx-auto max-w-275 px-6 py-8">
-            <header class="flex w-full flex-col items-start pb-6 pt-1">
-                <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">CUS-04 · Cálculo del Costo del Transporte Turístico</p>
-                <h1 class="mt-3 max-w-3xl text-left font-headline-lg text-headline-lg tracking-tight text-on-surface">Cotiza tu transporte en Cusco</h1>
-                <p class="mt-2 max-w-2xl font-body-lg text-body-lg text-on-surface-variant">Elige la modalidad, indica la cantidad de pasajeros y conoce el costo total al instante.</p>
+            <header class="relative mb-8 overflow-hidden rounded-2xl border border-stone-200/80 bg-surface-container-lowest shadow-sm">
+                <div class="grid w-full grid-cols-1 md:grid-cols-[1.65fr_1fr]">
+                    <div class="relative z-10 px-6 py-7 sm:px-9 sm:py-9">
+                        <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">CUS-04 · Cálculo del Costo del Transporte Turístico</p>
+                        <h1 class="mt-3 max-w-3xl text-left font-headline-lg text-headline-lg tracking-tight text-on-surface">Cotiza tu transporte en Cusco</h1>
+                        <p class="mt-2 max-w-2xl font-body-lg text-body-lg leading-relaxed text-on-surface-variant/90">Elige la modalidad, indica la cantidad de pasajeros y conoce el costo total al instante.</p>
+                    </div>
+                    <div class="relative min-h-32 overflow-hidden bg-gradient-to-br from-primary via-primary-container to-surface-container md:min-h-44">
+                        <img src="{{ asset('images/sacsayhuaman.jpg') }}" alt="Paisaje de Sacsayhuamán en el Cusco" class="absolute inset-0 h-full w-full object-cover opacity-90" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/45 to-primary/25 mix-blend-multiply"></div>
+                        <div class="absolute bottom-3 right-4 rounded-full bg-surface/85 px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary backdrop-blur-sm">Rutas al Valle Sagrado</div>
+                    </div>
+                </div>
             </header>
 
             <div class="grid w-full grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-                <div class="flex flex-col justify-between rounded-2xl border border-surface-container-highest bg-surface-container-lowest p-8 shadow-[0_4px_20px_-4px_rgba(30,27,25,0.03)] sm:p-10 lg:col-span-7">
+                <div class="flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-surface-container-lowest p-8 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(1,54,38,0.35)] sm:p-10 lg:col-span-7">
                     <div>
                         <div class="mb-8">
                             <h2 class="font-headline-sm text-headline-sm text-on-surface">Calcular costo total</h2>
@@ -65,7 +74,7 @@
                                     <select
                                         id="ruta-referencia"
                                         data-cy="ruta-referencia"
-                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 pr-10 font-body-md text-body-md text-on-surface transition-colors focus:border-primary focus:outline-none"
+                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 pr-10 font-body-md text-body-md text-on-surface transition-all duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                                     >
                                         <option value="">Selecciona una ruta (opcional)</option>
                                         @foreach ($serviciosReferencia as $servicio)
@@ -78,7 +87,7 @@
                                     </select>
                                     <span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline">expand_more</span>
                                 </div>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant">Al elegir una ruta se completan automáticamente la modalidad y la tarifa de referencia.</p>
+                                <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant/90">Al elegir una ruta se completan automáticamente la modalidad y la tarifa de referencia.</p>
                             </div>
 
                             <div class="flex flex-col gap-2">
@@ -88,7 +97,7 @@
                                         id="tipo_servicio"
                                         name="tipo_servicio"
                                         data-cy="tipo-servicio"
-                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 pr-10 font-body-md text-body-md text-on-surface transition-colors focus:border-primary focus:outline-none"
+                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 pr-10 font-body-md text-body-md text-on-surface transition-all duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                                     >
                                         <option value="BUS_COLECTIVO" @selected(old('tipo_servicio') === 'BUS_COLECTIVO')>BUS_COLECTIVO · Bus Colectivo</option>
                                         <option value="TREN" @selected(old('tipo_servicio') === 'TREN')>TREN · Tren Turístico</option>
@@ -96,7 +105,7 @@
                                     </select>
                                     <span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline">expand_more</span>
                                 </div>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant">Bus colectivo y tren se cobran por pasajero; el servicio privado es una tarifa fija por vehículo.</p>
+                                <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant/90">Bus colectivo y tren se cobran por pasajero; el servicio privado es una tarifa fija por vehículo.</p>
                             </div>
 
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -111,9 +120,9 @@
                                         min="1"
                                         step="1"
                                         inputmode="numeric"
-                                        class="h-12 w-full rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 text-body-md font-mono tabular-nums text-on-surface transition-colors focus:border-primary focus:outline-none"
+                                        class="h-12 w-full rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 text-body-md font-mono tabular-nums text-on-surface transition-all duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                                     >
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant">Debe ser un entero mayor a cero.</p>
+                                    <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant/90">Debe ser un entero mayor a cero.</p>
                                 </div>
 
                                 <div class="flex flex-col gap-2">
@@ -127,9 +136,9 @@
                                         min="0"
                                         step="0.01"
                                         inputmode="decimal"
-                                        class="h-12 w-full rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 text-body-md font-mono tabular-nums text-on-surface transition-colors focus:border-primary focus:outline-none"
+                                        class="h-12 w-full rounded-lg border border-surface-container-highest bg-surface-container-lowest px-4 text-body-md font-mono tabular-nums text-on-surface transition-all duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                                     >
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant">Monto por persona o tarifa fija, según la modalidad.</p>
+                                    <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant/90">Monto por persona o tarifa fija, según la modalidad.</p>
                                 </div>
                             </div>
 
@@ -137,14 +146,14 @@
                                 type="submit"
                                 id="btn-calcular"
                                 data-cy="btn-calcular"
-                                class="flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-label-lg text-label-lg uppercase tracking-wider text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                                class="group flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-label-lg text-label-lg uppercase tracking-wider text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md hover:shadow-primary/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 <svg id="spinner" class="hidden h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                                 </svg>
                                 <span id="texto-boton">Calcular costo total</span>
-                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
                             </button>
                         </form>
                     </div>
@@ -152,7 +161,7 @@
 
                 <div class="flex w-full flex-col gap-6 lg:col-span-5">
                     @if ($errors->any())
-                        <section data-cy="resultado-container" class="flex h-full flex-col justify-between rounded-2xl border border-[#E6E1D6] bg-surface-container-lowest p-7 shadow-[0_4px_20px_-4px_rgba(30,27,25,0.03)]">
+                        <section data-cy="resultado-container" class="flex h-full flex-col justify-between rounded-2xl border border-stone-200/80 bg-surface-container-lowest p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(1,54,38,0.25)]">
                             <div class="mb-6 flex items-center justify-between gap-4 border-b border-surface-container-low pb-4">
                                 <span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-[#57534E]">RESUMEN DE COTIZACIÓN</span>
                                 <span class="font-mono text-label-sm tabular-nums text-on-surface-variant">Validación</span>
@@ -179,7 +188,7 @@
                             <p class="mt-4 text-center font-body-sm text-body-sm text-on-surface-variant">Corrige los datos del formulario e intenta nuevamente.</p>
                         </section>
                     @elseif ($resultado)
-                        <section data-cy="resultado-container" class="flex h-full flex-col justify-between rounded-2xl border border-[#E6E1D6] bg-surface-container-lowest p-7 shadow-[0_4px_20px_-4px_rgba(30,27,25,0.03)]">
+                        <section data-cy="resultado-container" class="flex h-full flex-col justify-between rounded-2xl border border-stone-200/80 bg-surface-container-lowest p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(1,54,38,0.25)]">
                             <div class="mb-6 flex items-center justify-between gap-4 border-b border-surface-container-low pb-4">
                                 <span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-[#57534E]">RESUMEN DE COTIZACIÓN</span>
                                 <span class="font-mono text-label-sm tabular-nums text-on-surface-variant">{{ $resultado['tipo_servicio'] }}</span>
@@ -217,15 +226,21 @@
                             </div>
                         </section>
                     @else
-                        <section class="flex h-full flex-col items-center justify-center rounded-2xl border border-surface-container-highest bg-surface-container-lowest p-8 text-center shadow-[0_4px_20px_-4px_rgba(30,27,25,0.03)] sm:p-10">
-                            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface-container-low text-primary">
-                                <span class="material-symbols-outlined text-[26px]">receipt_long</span>
+                        <section class="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-surface-container-lowest p-8 text-center shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(1,54,38,0.25)] sm:p-10">
+                            <img src="{{ asset('images/machu-picchu-3.jpg') }}" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-10 mix-blend-multiply" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                            <div class="relative z-10 flex w-full flex-col items-center">
+                                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/10 bg-surface-container-lowest text-primary shadow-[0_10px_30px_-18px_rgba(1,54,38,0.6)]">
+                                    <span class="material-symbols-outlined text-[28px]">receipt_long</span>
+                                </div>
+                                <h3 class="mt-4 font-headline-sm text-headline-sm text-on-surface">Sin cálculo todavía</h3>
+                                <p class="mx-auto mt-2 max-w-sm font-body-sm text-body-sm leading-relaxed text-on-surface-variant/90">Completa los datos y presiona <strong class="font-semibold text-on-surface">"Calcular costo total"</strong>. Aquí verás el monto final, la modalidad de cobro y el desglose de tu cotización.</p>
                             </div>
-                            <h3 class="mt-4 font-headline-sm text-headline-sm text-on-surface">Sin cálculo todavía</h3>
-                            <p class="mx-auto mt-2 max-w-sm font-body-sm text-body-sm leading-relaxed text-on-surface-variant">Completa los datos y presiona <strong class="font-semibold text-on-surface">"Calcular costo total"</strong>. Aquí verás el monto final, la modalidad de cobro y el desglose de tu cotización.</p>
-                            <div class="mt-5 flex w-full items-center justify-center border-t border-surface-container-low pt-5">
-                                <span class="inline-flex items-center gap-2 rounded-full bg-surface-container-low px-3.5 py-1.5 font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">
-                                    <span class="h-1.5 w-1.5 rounded-full bg-outline"></span>
+                            <div class="relative z-10 mt-5 flex w-full items-center justify-center border-t border-stone-200/70 pt-5">
+                                <span class="inline-flex items-center gap-2 rounded-full bg-surface/85 px-3.5 py-1.5 font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant backdrop-blur-sm">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-container opacity-60"></span>
+                                        <span class="relative inline-flex h-2 w-2 rounded-full bg-primary-container"></span>
+                                    </span>
                                     <span>En espera de cotización</span>
                                 </span>
                             </div>

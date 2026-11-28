@@ -40,14 +40,23 @@
 
     <main class="min-h-[calc(100vh-80px)] w-full bg-[#FAF6F0] pt-20">
         <div class="mx-auto max-w-275 px-6 py-8">
-            <header class="flex w-full flex-col items-start pb-6 pt-1">
-                <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">CUS-06 · Telemetría IoT y Resiliencia de Aforo</p>
-                <h1 class="mt-3 max-w-3xl text-left font-headline-lg text-headline-lg tracking-tight text-[#0F3D2E]">Aforo en tiempo real, incluso cuando el sensor calla</h1>
-                <p class="mt-2 max-w-2xl text-body-lg text-[#5A665D]">Elige un sitio con sensor IoT. Si el proveedor falla, el sistema muestra la última lectura registrada y la etiqueta como respaldo histórico.</p>
+            <header class="relative mb-8 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm">
+                <div class="grid w-full grid-cols-1 md:grid-cols-[1.65fr_1fr]">
+                    <div class="relative z-10 px-6 py-7 sm:px-9 sm:py-9">
+                        <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">CUS-06 · Telemetría IoT y Resiliencia de Aforo</p>
+                        <h1 class="mt-3 max-w-3xl text-left font-headline-lg text-headline-lg tracking-tight text-[#0F3D2E]">Aforo en tiempo real, incluso cuando el sensor calla</h1>
+                        <p class="mt-2 max-w-2xl text-body-lg leading-relaxed text-[#5A665D]">Elige un sitio con sensor IoT. Si el proveedor falla, el sistema muestra la última lectura registrada y la etiqueta como respaldo histórico.</p>
+                    </div>
+                    <div class="relative min-h-32 overflow-hidden bg-gradient-to-br from-[#0F3D2E] via-primary-container to-[#F3EEE7] md:min-h-44">
+                        <img src="{{ asset('images/machu-picchu-3.jpg') }}" alt="Panorama de Machu Picchu y el Valle Sagrado" class="absolute inset-0 h-full w-full object-cover opacity-90" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/45 to-[#0F3D2E]/25 mix-blend-multiply"></div>
+                        <div class="absolute bottom-3 right-4 rounded-full bg-[#FAF6F0]/85 px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-[#0F3D2E] backdrop-blur-sm">Datos vivos del patrimonio</div>
+                    </div>
+                </div>
             </header>
 
             <div class="grid w-full grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-                <div class="flex flex-col justify-between rounded-2xl border border-[#E6DED2] bg-white p-8 shadow-[0_4px_20px_-4px_rgba(15,61,46,0.06)] sm:p-10 lg:col-span-7">
+                <div class="flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(15,61,46,0.35)] sm:p-10 lg:col-span-7">
                     <div>
                         <div class="mb-8">
                             <h2 class="font-headline-sm text-headline-sm text-[#0F3D2E]">Consultar telemetría</h2>
@@ -68,7 +77,7 @@
                                         id="sitio_id"
                                         name="sitio_id"
                                         data-cy="selector-sitio"
-                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-[#E6DED2] bg-[#FAF6F0] px-4 pr-10 text-body-md text-[#0F3D2E] transition-colors focus:border-[#0F3D2E] focus:outline-none"
+                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-[#E6DED2] bg-[#FAF6F0] px-4 pr-10 text-body-md text-[#0F3D2E] transition-all duration-200 hover:border-[#0F3D2E]/40 focus:border-[#0F3D2E] focus:outline-none focus:ring-2 focus:ring-[#0F3D2E]/20"
                                     >
                                         @foreach ($sitios as $sitioDisponible)
                                             <option value="{{ $sitioDisponible->id }}" @selected($sitioId === (int) $sitioDisponible->id)>{{ $sitioDisponible->nombre }} · {{ $sitioDisponible->sensor_id }}</option>
@@ -76,7 +85,7 @@
                                     </select>
                                     <span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#7A847C]">expand_more</span>
                                 </div>
-                                <p class="text-body-sm text-[#5A665D]">Cada sitio usa una clave de caché independiente durante 15 segundos.</p>
+                                <p class="text-body-sm leading-relaxed text-[#5A665D]/90">Cada sitio usa una clave de caché independiente durante 15 segundos.</p>
                             </div>
 
                             <div class="flex flex-col gap-2">
@@ -86,7 +95,7 @@
                                         id="modo"
                                         name="modo"
                                         data-cy="modo"
-                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-[#E6DED2] bg-[#FAF6F0] px-4 pr-10 text-body-md text-[#0F3D2E] transition-colors focus:border-[#0F3D2E] focus:outline-none"
+                                        class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-[#E6DED2] bg-[#FAF6F0] px-4 pr-10 text-body-md text-[#0F3D2E] transition-all duration-200 hover:border-[#0F3D2E]/40 focus:border-[#0F3D2E] focus:outline-none focus:ring-2 focus:ring-[#0F3D2E]/20"
                                     >
                                         <option value="vivo" @selected($modo === 'vivo' || $modo === '')>En vivo · demo (85%)</option>
                                         <option value="fallback" @selected($modo === 'fallback')>Fallback · simular caída (resiliencia)</option>
@@ -94,21 +103,21 @@
                                     </select>
                                     <span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#7A847C]">expand_more</span>
                                 </div>
-                                <p class="text-body-sm text-[#5A665D]">En vivo consulta el sensor (demo o real); Fallback simula su caída para mostrar el respaldo histórico.</p>
+                                <p class="text-body-sm leading-relaxed text-[#5A665D]/90">En vivo consulta el sensor (demo o real); Fallback simula su caída para mostrar el respaldo histórico.</p>
                             </div>
 
                             <button
                                 type="submit"
                                 id="btn-consultar"
                                 data-cy="btn-consultar"
-                                class="flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-[#0F3D2E] px-6 py-3.5 font-label-lg text-label-lg uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                                class="group flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-[#0F3D2E] px-6 py-3.5 font-label-lg text-label-lg uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md hover:shadow-[#0F3D2E]/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 <svg id="spinner" class="hidden h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                                 </svg>
                                 <span id="texto-boton">Consultar aforo</span>
-                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
                             </button>
                         </form>
                     </div>
@@ -149,7 +158,7 @@
                             };
                         @endphp
 
-                        <section data-cy="resultado-telemetria" aria-live="polite" class="flex h-full flex-col justify-between rounded-2xl border border-[#E6DED2] bg-white p-7 shadow-[0_4px_20px_-4px_rgba(15,61,46,0.06)]">
+                        <section data-cy="resultado-telemetria" aria-live="polite" class="flex h-full flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(15,61,46,0.35)]">
                             <div class="mb-6 flex items-center justify-between gap-4 border-b border-[#F3E8DE] pb-4">
                                 <span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-[#5A665D]">AFORO DEL SITIO</span>
                                 <span data-cy="sensor-id" class="font-mono text-label-sm tabular-nums text-[#5A665D]">{{ $resultado['sensor_id'] }}</span>
@@ -190,11 +199,11 @@
                                 </div>
 
                                 <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-[#F3E8DE] pt-5 text-body-sm">
-                                    <div>
+                                    <div class="rounded-xl border border-[#F3E8DE] bg-[#FAF6F0] p-3">
                                         <dt class="font-label-sm text-label-sm uppercase tracking-wider text-[#7A847C]">Origen interno</dt>
                                         <dd class="mt-1 font-mono tabular-nums text-[#0F3D2E]">{{ $resultado['origen'] }}</dd>
                                     </div>
-                                    <div>
+                                    <div class="rounded-xl border border-[#F3E8DE] bg-[#FAF6F0] p-3">
                                         <dt class="font-label-sm text-label-sm uppercase tracking-wider text-[#7A847C]">Actualizado en</dt>
                                         <dd class="mt-1 font-mono tabular-nums text-[#0F3D2E]">{{ $resultado['actualizado_en'] }}</dd>
                                     </div>
@@ -202,15 +211,21 @@
                             </div>
                         </section>
                     @else
-                        <section data-cy="estado-vacio" class="flex h-full flex-col items-center justify-center rounded-2xl border border-[#E6DED2] bg-white p-8 text-center shadow-[0_4px_20px_-4px_rgba(15,61,46,0.06)] sm:p-10">
-                            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3EEE7] text-[#0F3D2E]">
-                                <span class="material-symbols-outlined text-[26px]">sensors</span>
+                        <section data-cy="estado-vacio" class="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-8 text-center shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_45px_-30px_rgba(15,61,46,0.35)] sm:p-10">
+                            <img src="{{ asset('images/sacsayhuaman.jpg') }}" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-10 mix-blend-multiply" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                            <div class="relative z-10 flex w-full flex-col items-center">
+                                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#0F3D2E]/10 bg-white text-[#0F3D2E] shadow-[0_10px_30px_-18px_rgba(15,61,46,0.6)]">
+                                    <span class="material-symbols-outlined text-[28px]">sensors</span>
+                                </div>
+                                <h3 class="mt-4 font-headline-sm text-headline-sm text-[#0F3D2E]">Sin consulta todavía</h3>
+                                <p class="mx-auto mt-2 max-w-sm text-body-sm leading-relaxed text-[#5A665D]/90">Selecciona un sitio y presiona <strong class="font-semibold text-[#0F3D2E]">"Consultar aforo"</strong>. Aquí verás el porcentaje, la barra visual y el badge de origen del dato.</p>
                             </div>
-                            <h3 class="mt-4 font-headline-sm text-headline-sm text-[#0F3D2E]">Sin consulta todavía</h3>
-                            <p class="mx-auto mt-2 max-w-sm text-body-sm leading-relaxed text-[#5A665D]">Selecciona un sitio y presiona <strong class="font-semibold text-[#0F3D2E]">"Consultar aforo"</strong>. Aquí verás el porcentaje, la barra visual y el badge de origen del dato.</p>
-                            <div class="mt-5 flex w-full items-center justify-center border-t border-[#F3E8DE] pt-5">
-                                <span class="inline-flex items-center gap-2 rounded-full bg-[#F3EEE7] px-3.5 py-1.5 font-label-sm text-label-sm uppercase tracking-widest text-[#5A665D]">
-                                    <span class="h-1.5 w-1.5 rounded-full bg-[#7A847C]"></span>
+                            <div class="relative z-10 mt-5 flex w-full items-center justify-center border-t border-[#F3E8DE] pt-5">
+                                <span class="inline-flex items-center gap-2 rounded-full bg-[#FAF6F0]/85 px-3.5 py-1.5 font-label-sm text-label-sm uppercase tracking-widest text-[#5A665D] backdrop-blur-sm">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0F3D2E] opacity-60"></span>
+                                        <span class="relative inline-flex h-2 w-2 rounded-full bg-[#0F3D2E]"></span>
+                                    </span>
                                     <span>En espera de consulta</span>
                                 </span>
                             </div>
