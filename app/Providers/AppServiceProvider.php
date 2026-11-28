@@ -4,10 +4,12 @@ namespace App\Providers;
 
 use App\Contracts\CercaniaServiceInterface;
 use App\Contracts\DisponibilidadServiceInterface;
+use App\Contracts\ResenaRepository;
 use App\Contracts\SiteSensorClientInterface;
 use App\Contracts\SiteSensorInterface;
 use App\Contracts\TelemetriaAforoServiceInterface;
 use App\Contracts\TransporteServiceInterface;
+use App\Repositories\EloquentResenaRepository;
 use App\Services\CercaniaService;
 use App\Services\DisponibilidadService;
 use App\Services\HttpSiteSensor;
@@ -50,6 +52,9 @@ class AppServiceProvider extends ServiceProvider
 
             return new SimulatedSiteSensor;
         });
+
+        // Reseñas: el servicio guarda y lee a través del repositorio Eloquent.
+        $this->app->bind(ResenaRepository::class, EloquentResenaRepository::class);
     }
 
     /**
