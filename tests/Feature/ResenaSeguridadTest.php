@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
- * Pruebas de seguridad de CUS-04 (Registrar reseña).
+ * Pruebas de seguridad de CUS-02 (Registrar reseña).
  * CS-01: manipulación de datos enviados al servidor.
  * CS-02: XSS almacenado en el comentario.
  */

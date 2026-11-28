@@ -5,14 +5,32 @@ namespace App\Repositories;
 use App\Contracts\ResenaRepository;
 use App\Models\Resena;
 
-// Implementación del repositorio de reseñas usando Eloquent (base de datos).
+/**
+ * Implementación Eloquent del contrato ResenaRepository (CUS-02).
+ *
+ * Es el único lugar que habla con la tabla `resenas`. El servicio depende de
+ * ResenaRepository, no de esta clase: cambiar de ORM o sustituir la BD en
+ * pruebas no obliga a tocar las reglas de negocio. AppServiceProvider hace el
+ * binding interfaz → implementación.
+ */
 class EloquentResenaRepository implements ResenaRepository
 {
+    /**
+     * Todas las calificaciones de la tabla, convertidas a int.
+     *
+     * @return array<int, int>
+     */
     public function obtenerCalificaciones(): array
     {
         return Resena::query()->pluck('calificacion')->map(fn ($c) => (int) $c)->all();
     }
 
+    /**
+     * Calificaciones de un sitio: el filtro por sitio_id es la base del
+     * promedio por sitio; evita mezclar reseñas de Qorikancha con las de otro.
+     *
+     * @return array<int, int>
+     */
     public function obtenerCalificacionesPorSitio(int $sitioId): array
     {
         return Resena::query()
@@ -22,6 +40,11 @@ class EloquentResenaRepository implements ResenaRepository
             ->all();
     }
 
+    /**
+     * Reseñas de un sitio ordenadas por fecha descendente (latest()).
+     *
+     * @return array<int, Resena>
+     */
     public function obtenerPorSitio(int $sitioId): array
     {
         return Resena::query()
@@ -31,6 +54,15 @@ class EloquentResenaRepository implements ResenaRepository
             ->all();
     }
 
+    /**
+     * Inserta una reseña con los datos ya validados y saneados por el servicio.
+     *
+     * Los campos se limitan a los del $fillable del modelo; un sitio_id
+     * manipulado por el cliente no entra aquí porque el controlador construye
+     * el array a partir de la URL (CS-01).
+     *
+     * @param  array{sitio_id: int, calificacion: int, comentario: string}  $datos
+     */
     public function guardar(array $datos): Resena
     {
         return Resena::query()->create($datos);

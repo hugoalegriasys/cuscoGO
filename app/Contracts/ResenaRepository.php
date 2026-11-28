@@ -4,18 +4,40 @@ namespace App\Contracts;
 
 use App\Models\Resena;
 
-// Define qué métodos debe tener cualquier repositorio de reseñas.
+/**
+ * Contrato de persistencia de CUS-02.
+ *
+ * ResenaService depende de esta interfaz y no de Eloquent: el binding en
+ * AppServiceProvider resuelve EloquentResenaRepository en producción y las
+ * pruebas unitarias pueden inyectar un mock sin tocar la lógica de negocio.
+ */
 interface ResenaRepository
 {
-    // Obtiene todas las calificaciones registradas.
+    /**
+     * Obtiene todas las calificaciones registradas (promedio global).
+     *
+     * @return array<int, int>
+     */
     public function obtenerCalificaciones(): array;
 
-    // Obtiene las calificaciones de un sitio específico.
+    /**
+     * Obtiene las calificaciones de un sitio específico (promedio por sitio).
+     *
+     * @return array<int, int>
+     */
     public function obtenerCalificacionesPorSitio(int $sitioId): array;
 
-    // Obtiene las reseñas de un sitio, de la más reciente a la más antigua.
+    /**
+     * Obtiene las reseñas de un sitio, de la más reciente a la más antigua.
+     *
+     * @return array<int, Resena>
+     */
     public function obtenerPorSitio(int $sitioId): array;
 
-    // Guarda una nueva reseña.
+    /**
+     * Guarda una nueva reseña ya validada por el servicio.
+     *
+     * @param  array{sitio_id: int, calificacion: int, comentario: string}  $datos
+     */
     public function guardar(array $datos): Resena;
 }

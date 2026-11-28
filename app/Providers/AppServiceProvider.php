@@ -63,7 +63,11 @@ class AppServiceProvider extends ServiceProvider
             return new SimulatedSiteSensor;
         });
 
-        // Reseñas: el servicio guarda y lee a través del repositorio Eloquent.
+        /*
+         * CUS-02: el servicio de reseñas depende solo del contrato. Aquí se
+         * decide la implementación concreta (Eloquent); en Unit tests se
+         * sustituye por un mock, sin cambiar ResenaService ni el controlador.
+         */
         $this->app->bind(ResenaRepository::class, EloquentResenaRepository::class);
 
         // CUS-07: autenticación web/API con el mismo servicio de dominio.

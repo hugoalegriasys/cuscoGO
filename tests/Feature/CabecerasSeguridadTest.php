@@ -6,7 +6,7 @@ use App\Models\Sitio;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-// Verifica la corrección de los hallazgos de OWASP ZAP (cabeceras de seguridad).
+// CUS-02: verifica la corrección de los hallazgos de OWASP ZAP (cabeceras de seguridad).
 class CabecerasSeguridadTest extends TestCase
 {
     use RefreshDatabase;

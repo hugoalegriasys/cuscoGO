@@ -108,10 +108,15 @@ Route::middleware(['auth', 'role:admin'])->group(function (): void {
 
 /*
 |--------------------------------------------------------------------------
-| Reseñas de sitios turísticos (CUS-04)
+| Reseñas de sitios turísticos (CUS-02: Registrar reseña)
 |--------------------------------------------------------------------------
+| Ambas rutas usan el grupo 'web' (sesión + CSRF) y CabecerasSeguridad se
+| añade globalmente en bootstrap/app.php. whereNumber evita que un id
+| manipulado como texto llegue al controlador (CS-01).
+|
 | throttle:10,1 permite como máximo 10 envíos por minuto, para evitar que
-| alguien publique reseñas en masa y altere el promedio de un sitio.
+| alguien publique reseñas en masa y altere el promedio de un sitio; el
+| envío 11 responde 429. El token CSRF se valida antes del rate limit.
 */
 Route::get('/sitios/{sitioId}/resenas', [ResenaController::class, 'index'])
     ->whereNumber('sitioId')

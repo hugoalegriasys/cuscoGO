@@ -20,7 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Cabeceras de seguridad en todas las respuestas (CUS-04, hallazgos de ZAP).
+        /*
+         * CUS-02: las cabeceras de seguridad se aplican a TODAS las respuestas,
+         * incluidas las de error (419/422/429) y /up, para cerrar los hallazgos
+         * 10038, 10020, 10021 y 10037 del informe OWASP ZAP 2.17.0.
+         */
         $middleware->append(CabecerasSeguridad::class);
         $middleware->append(SecurityHeaders::class);
         $middleware->alias(['role' => RoleMiddleware::class]);

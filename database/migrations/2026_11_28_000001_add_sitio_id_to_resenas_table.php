@@ -6,7 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Agrega la columna sitio_id para saber a qué sitio pertenece cada reseña.
+    /**
+     * CUS-02: agrega sitio_id para saber a qué sitio pertenece cada reseña.
+     *
+     * El índice acelera los filtros WHERE sitio_id = ? usados por el promedio
+     * y el listado. Se declara nullable para conservar las reseñas antiguas
+     * que no tenían sitio asociado; las nuevas siempre llegan con el id de
+     * la URL, validado en el controlador.
+     */
     public function up(): void
     {
         Schema::table('resenas', function (Blueprint $table) {
@@ -14,7 +21,9 @@ return new class extends Migration
         });
     }
 
-    // Revierte el cambio eliminando la columna.
+    /**
+     * Revierte el cambio eliminando primero el índice y luego la columna.
+     */
     public function down(): void
     {
         Schema::table('resenas', function (Blueprint $table) {

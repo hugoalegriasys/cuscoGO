@@ -3,6 +3,17 @@
 @section('titulo', 'Reseñas · ' . $sitio->nombre)
 
 @section('contenido')
+{{--
+    Vista de CUS-02 (Registrar reseña).
+
+    Tres controles de seguridad se reflejan aquí:
+      1. Todo valor dinámico se imprime con {{ }} (escape HTML automático de
+         Blade) para que un comentario con <script> se vea como texto (CS-02).
+      2. El formulario incluye @csrf; sin token válido Laravel responde 419.
+      3. Los errores de validación (422 / redirección con errores en sesión) se
+         muestran en data-cy="resena-errores". El 429 de throttle:10,1 lo
+         devuelve el middleware, por lo que no se renderiza en esta plantilla.
+--}}
 <div class="max-w-3xl mx-auto space-y-6">
 
     <div>
@@ -13,12 +24,19 @@
         </p>
     </div>
 
+    {{-- Mensaje de confirmación tras el patrón PRG del controlador; también se escapa. --}}
     @if (session('exito'))
         <div data-cy="resena-exito" class="rounded-lg bg-green-50 border border-green-200 p-3 text-green-800">
             {{ session('exito') }}
         </div>
     @endif
 
+    {{--
+        Errores de RegistrarResenaRequest: calificación fuera de 1..5 o
+        comentario vacío / mayor a 500 caracteres. Laravel redirige con la
+        bolsa de errores en sesión (422 si la petición espera JSON); el token
+        CSRF ausente o inválido produce 419 y tampoco llega al controlador.
+    --}}
     @if ($errors->any())
         <div data-cy="resena-errores" class="rounded-lg bg-red-50 border border-red-200 p-3 text-red-800">
             <ul class="list-disc pl-5">
@@ -29,10 +47,18 @@
         </div>
     @endif
 
+    {{--
+        POST al mismo sitio de la URL: el id no se toma del formulario,
+        por eso un sitio_id inyectado por el cliente es ignorado (CS-01).
+        El middleware throttle:10,1 limita este envío a 10 por minuto;
+        el undécimo devuelve 429 antes de validar o guardar.
+    --}}
     <form method="POST" action="{{ route('resenas.store', $sitio->id) }}" data-cy="resena-form"
           class="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
+        {{-- @csrf genera el token que el middleware VerifyCsrfToken exige (419 si falta). --}}
         @csrf
 
+        {{-- old() repobla el formulario tras un error sin imprimir HTML sin escapar. --}}
         <div>
             <label for="calificacion" class="block text-sm font-medium text-gray-700">Calificación</label>
             <select id="calificacion" name="calificacion" data-cy="resena-calificacion"
@@ -60,7 +86,13 @@
         @forelse ($resenas as $resena)
             <li class="bg-white rounded-xl border border-gray-200 p-4" data-cy="resena-item">
                 <p class="text-sm text-gray-500">{{ $resena->calificacion }} / 5 · {{ $resena->created_at?->format('d/m/Y H:i') }}</p>
-                {{-- {{ }} escapa el HTML: un <script> se muestra como texto y no se ejecuta (CS-02). --}}
+                {{--
+                    CS-02 (XSS almacenado): las llaves dobles compilan en
+                    e($resena->comentario), que convierte <script> en
+                    &lt;script&gt;. El texto se guarda tal cual en BD y solo
+                    se escapa al pintarlo, así se conserva el contenido original
+                    sin permitir ejecución de HTML en el navegador.
+                --}}
                 <p class="mt-1 text-gray-900" data-cy="resena-texto">{{ $resena->comentario }}</p>
             </li>
         @empty
