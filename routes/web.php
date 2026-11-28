@@ -11,6 +11,7 @@ use App\Models\Sitio;
 use App\Models\SitioPatrimonial;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ResenaController;
 
 /*
  * El nombre {sitio} se usa en dos dominios: el catálogo patrimonial (CUS-03)
@@ -78,3 +79,19 @@ Route::prefix('transporte')->name('transporte.')->group(function (): void {
     Route::post('/calcular', [TransporteController::class, 'calcularWeb'])
         ->name('calcular.evaluar');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Reseñas de sitios turísticos (CUS-04)
+|--------------------------------------------------------------------------
+| throttle:10,1 permite como máximo 10 envíos por minuto, para evitar que
+| alguien publique reseñas en masa y altere el promedio de un sitio.
+*/
+Route::get('/sitios/{sitioId}/resenas', [ResenaController::class, 'index'])
+    ->whereNumber('sitioId')
+    ->name('resenas.index');
+
+Route::post('/sitios/{sitioId}/resenas', [ResenaController::class, 'store'])
+    ->whereNumber('sitioId')
+    ->middleware('throttle:10,1')
+    ->name('resenas.store');

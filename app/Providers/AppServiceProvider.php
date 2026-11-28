@@ -4,9 +4,11 @@ namespace App\Providers;
 
 use App\Contracts\CercaniaServiceInterface;
 use App\Contracts\DisponibilidadServiceInterface;
+use App\Contracts\ResenaRepository;
 use App\Contracts\SiteSensorClientInterface;
 use App\Contracts\TelemetriaAforoServiceInterface;
 use App\Contracts\TransporteServiceInterface;
+use App\Repositories\EloquentResenaRepository;
 use App\Services\CercaniaService;
 use App\Services\DisponibilidadService;
 use App\Services\HttpSiteSensorClient;
@@ -33,6 +35,9 @@ class AppServiceProvider extends ServiceProvider
          */
         $this->app->bind(SiteSensorClientInterface::class, HttpSiteSensorClient::class);
         $this->app->bind(TelemetriaAforoServiceInterface::class, TelemetriaAforoService::class);
+
+        // CUS-04: el servicio de reseñas guarda y lee a través del repositorio Eloquent.
+        $this->app->bind(ResenaRepository::class, EloquentResenaRepository::class);
     }
 
     /**

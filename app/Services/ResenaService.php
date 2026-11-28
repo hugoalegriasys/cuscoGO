@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Contracts\ResenaRepository;
+use App\Models\Resena;
+use InvalidArgumentException;
 
 class ResenaService
 {
@@ -31,15 +33,49 @@ class ResenaService
     // Obtiene las calificaciones y calcula su promedio.
     public function calcularPromedioCalificaciones(): float
     {
-        // Pide las calificaciones al repositorio.
         $calificaciones = $this->resenaRepository->obtenerCalificaciones();
 
-        // Si no existen calificaciones, devuelve 0.0.
         if (count($calificaciones) === 0) {
             return 0.0;
         }
 
-        // Calcula y devuelve el promedio.
         return array_sum($calificaciones) / count($calificaciones);
+    }
+
+    // CUS-04: registra una reseña de un sitio. Vuelve a validar las reglas
+    // de negocio aunque el controlador ya lo haya hecho (defensa en profundidad).
+    public function registrarResena(int $sitioId, int $calificacion, string $comentario): Resena
+    {
+        if (! $this->validarCalificacion($calificacion)) {
+            throw new InvalidArgumentException('La calificación debe estar entre 1 y 5.');
+        }
+
+        if (! $this->validarComentario($comentario)) {
+            throw new InvalidArgumentException('El comentario no puede estar vacío.');
+        }
+
+        return $this->resenaRepository->guardar([
+            'sitio_id' => $sitioId,
+            'calificacion' => $calificacion,
+            'comentario' => trim($comentario),
+        ]);
+    }
+
+    // CUS-04: obtiene las reseñas de un sitio.
+    public function obtenerResenasPorSitio(int $sitioId): array
+    {
+        return $this->resenaRepository->obtenerPorSitio($sitioId);
+    }
+
+    // CUS-04: calcula el promedio de un sitio, redondeado a 1 decimal.
+    public function calcularPromedioPorSitio(int $sitioId): float
+    {
+        $calificaciones = $this->resenaRepository->obtenerCalificacionesPorSitio($sitioId);
+
+        if (count($calificaciones) === 0) {
+            return 0.0;
+        }
+
+        return round(array_sum($calificaciones) / count($calificaciones), 1);
     }
 }
