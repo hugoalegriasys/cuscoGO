@@ -57,6 +57,8 @@ final class FlujoUnificadoTest extends TestCase
             ->assertViewIs('inicio.index')
             ->assertSee('leaflet.js', false)
             ->assertSee('data-cy="mapa-sitios"', false)
+            ->assertSee('data-cy="tarjeta-ruta"', false)
+            ->assertSee('data-cy="btn-ruta-sitio"', false)
             ->assertSee('cuscoGO:latitud', false)
             ->assertSeeInOrder([$cerca->nombre, 'Machu Picchu Lejano'])
             ->assertSee(route('sitios.detalle', $cerca->slug), false);

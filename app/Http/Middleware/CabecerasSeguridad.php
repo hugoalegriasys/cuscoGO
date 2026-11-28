@@ -65,14 +65,16 @@ class CabecerasSeguridad
             "default-src 'self'",
             /*
              * El mapa del flujo unificado carga Leaflet desde unpkg y sus
-             * teselas desde OpenStreetMap. Se permiten esos orígenes concretos
-             * para que el CSP no rompa la funcionalidad principal.
+             * teselas desde proveedores HTTPS (CartoDB/Esri), permitidos por
+             * img-src. connect-src incluye además el servidor público OSRM:
+             * sin ese origen exacto el navegador bloquearía el fetch que
+             * dibuja la ruta del usuario al sitio seleccionado.
              */
             "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com".$vite,
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://unpkg.com".$vite,
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.bunny.net",
             "img-src 'self' data: https:",
-            "connect-src 'self'".$vite.$viteWs,
+            "connect-src 'self' https://router.project-osrm.org".$vite.$viteWs,
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

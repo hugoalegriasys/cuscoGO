@@ -117,3 +117,152 @@
     --color-inverse-on-surface: #f7efeb;
     --color-surface-tint: #396754;
 }
+
+/* -------------------------------------------------------------------------
+ * Mapa Leaflet (flujo unificado)
+ * Tailwind normaliza las imágenes con max-width:100%; eso deja huecos
+ * blancos entre teselas. Se anula solo dentro del contenedor del mapa.
+ * ---------------------------------------------------------------------- */
+.leaflet-container img {
+    max-width: none !important;
+    max-height: none !important;
+}
+
+.leaflet-container {
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    background: #f1ebe2;
+}
+
+/* Punto azul del usuario, con halo pulsante estilo Google Maps. */
+.usu-marcador {
+    background: transparent;
+    border: 0;
+    position: relative;
+}
+
+.usu-marcador .usu-halo {
+    position: absolute;
+    inset: -7px;
+    border-radius: 9999px;
+    background: rgba(26, 115, 232, 0.35);
+    animation: usu-pulso 1.8s ease-out infinite;
+}
+
+.usu-marcador .usu-punto {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #1a73e8;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 61, 46, 0.35);
+}
+
+@keyframes usu-pulso {
+    0% { transform: scale(0.6); opacity: 0.8; }
+    100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Pin verde institucional de los sitios turísticos. */
+.sitio-marcador {
+    background: transparent;
+    border: 0;
+}
+
+.sitio-marcador .sitio-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px 9999px 9999px 2px;
+    transform: rotate(-45deg);
+    background: #063729;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(6, 55, 41, 0.35);
+    color: #ffffff;
+}
+
+.sitio-marcador .sitio-pin span {
+    transform: rotate(45deg);
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Popups con aspecto de tarjeta. */
+.leaflet-popup-content-wrapper {
+    border-radius: 14px;
+    border: 1px solid #e9e1dd;
+    box-shadow: 0 12px 32px rgba(15, 61, 46, 0.14);
+}
+
+.leaflet-popup-content {
+    margin: 14px 16px;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}
+
+.sitio-popup h4 {
+    margin: 0;
+    color: #0f3d2e;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.sitio-popup p {
+    margin: 4px 0 10px;
+    color: #414944;
+    font-size: 0.8rem;
+}
+
+.sitio-popup button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 10px;
+    background: #0f3d2e;
+    padding: 6px 12px;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sitio-popup button:hover { background: #1e5a45; }
+
+/* Selector de capas y botón de recentrado dentro del mapa. */
+.capas-control,
+.recentrar-control {
+    display: flex;
+    gap: 4px;
+    border-radius: 12px;
+    border: 1px solid #e9e1dd;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 4px;
+    box-shadow: 0 4px 14px rgba(15, 61, 46, 0.12);
+}
+
+.capas-control button {
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #414944;
+    cursor: pointer;
+}
+
+.capas-control button[aria-pressed='true'] {
+    background: #0f3d2e;
+    color: #ffffff;
+}
+
+.recentrar-control button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #0f3d2e;
+    cursor: pointer;
+}
+
+.recentrar-control button:hover { background: #f1ebe2; }

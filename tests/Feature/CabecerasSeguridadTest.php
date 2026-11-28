@@ -64,6 +64,7 @@ class CabecerasSeguridadTest extends TestCase
         $respuesta->assertOk();
         $this->assertStringContainsString('https://unpkg.com', $csp);
         $this->assertStringContainsString("img-src 'self' data: https:", $csp);
+        $this->assertStringContainsString('https://router.project-osrm.org', $csp);
         $respuesta->assertSee('h-[26rem]', false);
     }
 }
