@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
+use App\Contracts\AutenticacionServiceInterface;
 use App\Contracts\CercaniaServiceInterface;
 use App\Contracts\DisponibilidadServiceInterface;
 use App\Contracts\ResenaRepository;
@@ -9,7 +12,10 @@ use App\Contracts\SiteSensorClientInterface;
 use App\Contracts\SiteSensorInterface;
 use App\Contracts\TelemetriaAforoServiceInterface;
 use App\Contracts\TransporteServiceInterface;
+use App\Contracts\UsuarioRepositoryInterface;
 use App\Repositories\EloquentResenaRepository;
+use App\Repositories\UsuarioRepository;
+use App\Services\AutenticacionService;
 use App\Services\CercaniaService;
 use App\Services\DisponibilidadService;
 use App\Services\HttpSiteSensor;
@@ -17,6 +23,10 @@ use App\Services\HttpSiteSensorClient;
 use App\Services\SimulatedSiteSensor;
 use App\Services\TelemetriaAforoService;
 use App\Services\TransporteService;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -55,6 +65,14 @@ class AppServiceProvider extends ServiceProvider
 
         // Reseñas: el servicio guarda y lee a través del repositorio Eloquent.
         $this->app->bind(ResenaRepository::class, EloquentResenaRepository::class);
+
+        // CUS-07: autenticación web/API con el mismo servicio de dominio.
+        $this->app->bind(
+            StatefulGuard::class,
+            static fn ($app): StatefulGuard => $app['auth']->guard('web'),
+        );
+        $this->app->bind(UsuarioRepositoryInterface::class, UsuarioRepository::class);
+        $this->app->bind(AutenticacionServiceInterface::class, AutenticacionService::class);
     }
 
     /**
@@ -62,6 +80,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('login', static fn (Request $request): Limit => Limit::perMinute(5)->by(
+            $request->ip().'|'.mb_strtolower((string) $request->input('email')),
+        ));
+
+        RateLimiter::for('register', static fn (Request $request): Limit => Limit::perMinute(5)->by(
+            $request->ip(),
+        ));
     }
 }

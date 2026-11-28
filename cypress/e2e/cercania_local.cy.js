@@ -52,6 +52,10 @@ const distanciasMostradas = () => cy.get(SELECTOR_ITEM).then($items => {
 });
 
 describe('CUS-05: Búsqueda de Sitios por Cercanía (Geolocalización / GPS)', () => {
+    beforeEach(() => {
+        cy.loginComoTurista();
+    });
+
     /**
      * Given: El navegador abre el formulario de cercanía en /sitios/cercanos con el preset de la Plaza de Armas disponible.
      * When: El usuario pulsa el preset "Plaza de Armas Cusco" (-13.5167, -71.9781), elige el radio de 5 km y envía la búsqueda.

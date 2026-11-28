@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Contracts\DisponibilidadServiceInterface;
+use App\Http\Concerns\RespuestasApi;
 use App\Http\Requests\ConsultarDisponibilidadRequest;
 use App\Models\HorarioAtencion;
 use App\Models\Sitio;
@@ -16,6 +17,8 @@ use InvalidArgumentException;
 
 class DisponibilidadController extends Controller
 {
+    use RespuestasApi;
+
     private const ZONA_HORARIA = 'America/Lima';
 
     /**
@@ -73,12 +76,15 @@ class DisponibilidadController extends Controller
             $mensaje = $exception->getMessage();
 
             if ($request->expectsJson() || $request->is('api/*')) {
-                return response()->json([
-                    'message' => $mensaje,
-                    'errors' => [
-                        'disponibilidad' => [$mensaje],
+                return $this->respuestaFallida(
+                    $mensaje,
+                    ['disponibilidad' => [$mensaje]],
+                    422,
+                    [
+                        'message' => $mensaje,
+                        'errors' => ['disponibilidad' => [$mensaje]],
                     ],
-                ], 422);
+                );
             }
 
             return back()
@@ -87,7 +93,15 @@ class DisponibilidadController extends Controller
         }
 
         if ($request->expectsJson() || $request->is('api/*')) {
-            return response()->json($resultado, 200);
+            $legado = $resultado;
+            unset($legado['mensaje']);
+
+            return $this->respuestaExitosa(
+                $resultado,
+                (string) $resultado['mensaje'],
+                200,
+                $legado,
+            );
         }
 
         return redirect()

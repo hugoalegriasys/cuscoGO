@@ -37,6 +37,8 @@ class SitiosImagenesTest extends TestCase
     #[Test]
     public function el_listado_muestra_la_imagen_correspondiente_a_cada_sitio(): void
     {
+        $this->autenticarComoAdmin();
+
         // Given: tres sitios con nombres que tienen imagen asignada en el mapa.
         SitioPatrimonial::factory()->create(['nombre' => 'Machu Picchu']);
         SitioPatrimonial::factory()->create(['nombre' => 'Qorikancha']);
@@ -61,6 +63,8 @@ class SitiosImagenesTest extends TestCase
     #[Test]
     public function el_listado_distingue_imagenes_de_sitios_con_nombres_parecidos(): void
     {
+        $this->autenticarComoAdmin();
+
         // Given: cuatro sitios del entorno de Cusco con imagen propia.
         SitioPatrimonial::factory()->create(['nombre' => "Q'enqo"]);
         SitioPatrimonial::factory()->create(['nombre' => 'Puka Pukara']);
@@ -87,6 +91,8 @@ class SitiosImagenesTest extends TestCase
     #[Test]
     public function ollantaytambo_muestra_su_propia_imagen_en_el_detalle(): void
     {
+        $this->autenticarComoAdmin();
+
         // Given: Ollantaytambo ya cuenta con archivo en public/images.
         $sitio = SitioPatrimonial::factory()->create(['nombre' => 'Ollantaytambo']);
 
@@ -109,6 +115,8 @@ class SitiosImagenesTest extends TestCase
     #[Test]
     public function un_sitio_sin_imagen_mantiene_el_respaldo_en_el_detalle(): void
     {
+        $this->autenticarComoAdmin();
+
         // Given: el Museo Nacional de Arqueología no tiene archivo en public/images.
         $sitio = SitioPatrimonial::factory()->create(['nombre' => 'Museo Nacional de Arqueología']);
 
@@ -130,6 +138,8 @@ class SitiosImagenesTest extends TestCase
     #[Test]
     public function el_selector_de_disponibilidad_prepara_las_imagenes_de_los_sitios(): void
     {
+        $this->autenticarComoTurista();
+
         // Given: tres sitios con fotografía asignada y uno sin ella.
         Sitio::factory()->create(['nombre' => 'Machu Picchu']);
         Sitio::factory()->create(['nombre' => 'Qorikancha']);

@@ -31,9 +31,15 @@
                 </span>
                 <span class="font-headline-md text-headline-md tracking-tight text-[#0F3D2E]">Cusco<span class="font-normal italic text-secondary">Go</span></span>
             </a>
-            <div class="inline-flex items-center gap-2 rounded-full border border-[#E6DED2] bg-white px-3 py-1.5 font-label-sm text-label-sm tracking-wide text-[#5A665D]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#0F3D2E] animate-pulse"></span>
-                <span>TELEMETRÍA · RESILIENCIA DE AFORO</span>
+            <div class="flex items-center gap-3">
+                <div class="inline-flex items-center gap-2 rounded-full border border-[#E6DED2] bg-white px-3 py-1.5 font-label-sm text-label-sm tracking-wide text-[#5A665D]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#0F3D2E] animate-pulse"></span>
+                    <span>TELEMETRÍA · RESILIENCIA DE AFORO</span>
+                </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" data-cy="logout-button" class="rounded-lg px-3 py-2 font-label-sm text-label-sm text-[#5A665D] transition-colors hover:bg-white hover:text-[#0F3D2E]">Cerrar sesión</button>
+                </form>
             </div>
         </div>
     </header>

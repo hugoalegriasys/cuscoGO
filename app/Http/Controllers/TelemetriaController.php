@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Contracts\TelemetriaAforoServiceInterface;
 use App\Exceptions\SensorNoDisponibleException;
+use App\Http\Concerns\RespuestasApi;
 use App\Models\Sitio;
 use App\Services\SensorDemoClient;
 use App\Services\TelemetriaAforoService;
@@ -23,6 +24,8 @@ use Illuminate\View\View;
  */
 class TelemetriaController extends Controller
 {
+    use RespuestasApi;
+
     public function __construct(
         private readonly TelemetriaAforoServiceInterface $telemetriaService,
     ) {}
@@ -40,13 +43,27 @@ class TelemetriaController extends Controller
         try {
             $dto = $this->telemetriaService->obtenerAforoConFallback($sitio);
         } catch (SensorNoDisponibleException $excepcion) {
-            return response()->json([
-                'message' => $excepcion->getMessage(),
-                'error' => $excepcion->codigoError(),
-            ], $excepcion->getCode());
+            $mensaje = $excepcion->getMessage();
+
+            return $this->respuestaFallida(
+                $mensaje,
+                ['sensor' => [$mensaje]],
+                $excepcion->getCode(),
+                [
+                    'message' => $mensaje,
+                    'error' => $excepcion->codigoError(),
+                ],
+            );
         }
 
-        return response()->json(['data' => $dto->toArray()], 200);
+        $datos = $dto->toArray();
+
+        return $this->respuestaExitosa(
+            $datos,
+            'Aforo obtenido correctamente.',
+            200,
+            ['data' => $datos],
+        );
     }
 
     /**

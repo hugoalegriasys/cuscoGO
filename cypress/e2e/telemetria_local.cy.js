@@ -47,6 +47,10 @@ const consultar = (nombreSitio, modo) => {
 };
 
 describe('CUS-06: Telemetría IoT y Resiliencia de Aforo', () => {
+    beforeEach(() => {
+        cy.loginComoAdmin();
+    });
+
     /**
      * Given: El navegador abre GET /sitios/telemetria sobre la base sembrada y muestra el formulario, el selector de sitio, el modo y el botón Consultar.
      * When: El usuario deja el panel sin consultar ningún sitio y observa su estado inicial.

@@ -57,8 +57,13 @@ class SensorNoDisponibleException extends RuntimeException
     public function render(Request $request): JsonResponse|RedirectResponse
     {
         if ($request->expectsJson() || $request->is('api/*')) {
+            $mensaje = $this->getMessage();
+
             return response()->json([
-                'message' => $this->getMessage(),
+                'exitoso' => false,
+                'mensaje' => $mensaje,
+                'errores' => ['sensor' => [$mensaje]],
+                'message' => $mensaje,
                 'error' => self::CODIGO_ERROR,
             ], self::CODIGO_HTTP);
         }

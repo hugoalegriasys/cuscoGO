@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Contracts\TransporteServiceInterface;
+use App\Http\Concerns\RespuestasApi;
 use App\Http\Requests\CalcularCostoTransporteRequest;
 use App\Services\TransporteService;
 use Illuminate\Http\JsonResponse;
@@ -14,6 +15,8 @@ use InvalidArgumentException;
 
 class TransporteController extends Controller
 {
+    use RespuestasApi;
+
     public function __construct(
         private readonly TransporteServiceInterface $transporteService,
     ) {}
@@ -68,25 +71,35 @@ class TransporteController extends Controller
         } catch (InvalidArgumentException $exception) {
             $mensaje = $exception->getMessage();
 
-            return response()->json([
-                'status' => 'error',
-                'message' => $mensaje,
-                'errors' => [
-                    'transporte' => [$mensaje],
+            return $this->respuestaFallida(
+                $mensaje,
+                ['transporte' => [$mensaje]],
+                422,
+                [
+                    'status' => 'error',
+                    'message' => $mensaje,
+                    'errors' => ['transporte' => [$mensaje]],
                 ],
-            ], 422);
+            );
         }
 
-        return response()->json([
-            'status' => 'ok',
-            'data' => [
-                'tipo_servicio' => (string) $datos['tipo_servicio'],
-                'pasajeros' => (int) $datos['pasajeros'],
-                'precio_unitario' => (float) $datos['precio_unitario'],
-                'costo_total' => $costoTotal,
-                'modalidad_cobro' => $this->modalidadCobro((string) $datos['tipo_servicio']),
+        $resultado = [
+            'tipo_servicio' => (string) $datos['tipo_servicio'],
+            'pasajeros' => (int) $datos['pasajeros'],
+            'precio_unitario' => (float) $datos['precio_unitario'],
+            'costo_total' => $costoTotal,
+            'modalidad_cobro' => $this->modalidadCobro((string) $datos['tipo_servicio']),
+        ];
+
+        return $this->respuestaExitosa(
+            $resultado,
+            'Costo de transporte calculado correctamente.',
+            200,
+            [
+                'status' => 'ok',
+                'data' => $resultado,
             ],
-        ], 200, [], JSON_PRESERVE_ZERO_FRACTION);
+        );
     }
 
     /**

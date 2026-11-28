@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Contracts\DisponibilidadServiceInterface;
+use App\Http\Concerns\RespuestasApi;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
 class ConsultarDisponibilidadRequest extends FormRequest
 {
+    use RespuestasApi;
+
     public function authorize(): bool
     {
         return true;
@@ -102,11 +105,18 @@ class ConsultarDisponibilidadRequest extends FormRequest
     protected function failedValidation(Validator $validator): void
     {
         if ($this->expectsJson() || $this->is('api/*')) {
+            $errores = $validator->errors()->all();
+
             throw new HttpResponseException(
-                response()->json([
-                    'message' => 'Los datos proporcionados no son válidos.',
-                    'errors' => $validator->errors(),
-                ], 422),
+                $this->respuestaFallida(
+                    'Los datos proporcionados no son válidos.',
+                    $errores,
+                    422,
+                    [
+                        'message' => 'Los datos proporcionados no son válidos.',
+                        'errors' => $validator->errors(),
+                    ],
+                ),
             );
         }
 

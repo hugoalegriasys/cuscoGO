@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Contracts\CercaniaServiceInterface;
+use App\Http\Concerns\RespuestasApi;
 use App\Http\Requests\BuscarSitiosCercanosRequest;
 use App\Models\Sitio;
 use Illuminate\Http\JsonResponse;
@@ -15,6 +16,8 @@ use InvalidArgumentException;
 
 class CercaniaController extends Controller
 {
+    use RespuestasApi;
+
     public function __construct(
         private readonly CercaniaServiceInterface $cercaniaService,
     ) {}
@@ -61,20 +64,30 @@ class CercaniaController extends Controller
         } catch (InvalidArgumentException $exception) {
             $mensaje = $exception->getMessage();
 
-            return response()->json([
-                'status' => 'error',
-                'message' => $mensaje,
-                'errors' => [
-                    'cercania' => [$mensaje],
+            return $this->respuestaFallida(
+                $mensaje,
+                ['cercania' => [$mensaje]],
+                422,
+                [
+                    'status' => 'error',
+                    'message' => $mensaje,
+                    'errors' => ['cercania' => [$mensaje]],
                 ],
-            ], 422);
+            );
         }
 
-        return response()->json(
-            $this->construirResultado($parametros, $sitios),
+        $resultado = $this->construirResultado($parametros, $sitios);
+
+        return $this->respuestaExitosa(
+            $resultado,
+            'Sitios cercanos obtenidos correctamente.',
             200,
-            [],
-            JSON_PRESERVE_ZERO_FRACTION,
+            [
+                'status' => $resultado['status'],
+                'origen' => $resultado['origen'],
+                'total' => $resultado['total'],
+                'data' => $resultado['data'],
+            ],
         );
     }
 

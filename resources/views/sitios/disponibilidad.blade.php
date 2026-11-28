@@ -22,9 +22,15 @@
                 </span>
                 <span class="font-headline-md text-headline-md tracking-tight text-primary">Cusco<span class="font-normal italic text-secondary">Go</span></span>
             </a>
-            <div class="inline-flex items-center gap-2 rounded-full border border-surface-container-highest bg-surface-container-highest px-3 py-1.5 font-label-sm text-label-sm tracking-wide text-on-surface-variant">
-                <span class="h-1.5 w-1.5 rounded-full bg-primary-container animate-pulse"></span>
-                <span>HORA EN CUSCO · <span id="reloj" class="font-mono tabular-nums">{{ $horaActual }}:00</span> (America/Lima)</span>
+            <div class="flex items-center gap-3">
+                <div class="inline-flex items-center gap-2 rounded-full border border-surface-container-highest bg-surface-container-highest px-3 py-1.5 font-label-sm text-label-sm tracking-wide text-on-surface-variant">
+                    <span class="h-1.5 w-1.5 rounded-full bg-primary-container animate-pulse"></span>
+                    <span>HORA EN CUSCO · <span id="reloj" class="font-mono tabular-nums">{{ $horaActual }}:00</span> (America/Lima)</span>
+                </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" data-cy="logout-button" class="rounded-lg px-3 py-2 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Cerrar sesión</button>
+                </form>
             </div>
         </div>
     </header>

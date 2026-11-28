@@ -18,17 +18,17 @@ class CabecerasSeguridad
         $viteWs = '';
         if (is_file(public_path('hot'))) {
             $origen = trim((string) file_get_contents(public_path('hot')));
-            $vite = ' ' . $origen;
-            $viteWs = ' ' . preg_replace('#^http#', 'ws', $origen);
+            $vite = ' '.$origen;
+            $viteWs = ' '.preg_replace('#^http#', 'ws', $origen);
         }
 
         $csp = implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net" . $vite,
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net" . $vite,
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net".$vite,
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net".$vite,
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.bunny.net",
             "img-src 'self' data:",
-            "connect-src 'self'" . $vite . $viteWs,
+            "connect-src 'self'".$vite.$viteWs,
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

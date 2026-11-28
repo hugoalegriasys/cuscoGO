@@ -29,11 +29,34 @@
                 </span>
             </a>
             <nav class="flex items-center gap-2 font-label-md text-label-md" aria-label="Navegación principal">
-                <a href="{{ route('sitios.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Sitios Patrimoniales</a>
-                <a href="{{ route('sitios.create') }}" class="group inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 font-medium tracking-wide text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md">
-                    Registrar Sitio
-                    <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
-                </a>
+                @guest
+                    <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Iniciar sesión</a>
+                    <a href="{{ route('register') }}" class="group inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 font-medium tracking-wide text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md">
+                        Registrarme
+                        <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
+                    </a>
+                @else
+                    @if (auth()->user()->esAdmin())
+                        <a href="{{ route('sitios.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Sitios Patrimoniales</a>
+                        <a href="{{ route('sitios.telemetria.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Telemetría</a>
+                        <a href="{{ route('sitios.create') }}" class="group inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 font-medium tracking-wide text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md">
+                            Registrar Sitio
+                            <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
+                        </a>
+                    @else
+                        <a href="{{ route('sitios.disponibilidad.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Disponibilidad</a>
+                        <a href="{{ route('sitios.cercanos') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Sitios cercanos</a>
+                        <a href="{{ route('transporte.calcular') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Transporte</a>
+                    @endif
+
+                    <span class="hidden font-label-sm text-label-sm text-on-surface-variant sm:inline">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary" data-cy="logout-button">
+                            Cerrar sesión
+                        </button>
+                    </form>
+                @endguest
             </nav>
         </div>
     </header>

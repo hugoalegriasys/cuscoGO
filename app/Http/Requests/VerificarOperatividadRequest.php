@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Http\Concerns\RespuestasApi;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -15,6 +16,8 @@ use Illuminate\Http\JsonResponse;
  */
 class VerificarOperatividadRequest extends FormRequest
 {
+    use RespuestasApi;
+
     public function authorize(): bool
     {
         return true;
@@ -48,15 +51,18 @@ class VerificarOperatividadRequest extends FormRequest
      */
     protected function failedValidation(Validator $validator): void
     {
+        $errores = $validator->errors()->all();
+
         throw new HttpResponseException(
-            response()->json(
+            $this->respuestaFallida(
+                'Los datos de consulta enviados no son válidos.',
+                $errores,
+                JsonResponse::HTTP_UNPROCESSABLE_ENTITY,
                 [
-                    'exitoso' => false,
-                    'mensaje' => 'Los datos de consulta enviados no son válidos.',
-                    'errores' => $validator->errors()->all(),
+                    'message' => 'Los datos de consulta enviados no son válidos.',
+                    'errors' => $validator->errors(),
                 ],
-                JsonResponse::HTTP_UNPROCESSABLE_ENTITY
-            )
+            ),
         );
     }
 

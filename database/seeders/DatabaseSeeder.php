@@ -8,6 +8,7 @@ use App\Models\SitioPatrimonial;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,12 +19,34 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Las credenciales demo solo existen en local/pruebas: nunca en producción.
+        if (app()->environment(['local', 'testing'])) {
+            $usuarios = [
+                [
+                    'email' => (string) env('SEED_ADMIN_EMAIL', 'admin@cuscogo.test'),
+                    'password' => (string) env('SEED_ADMIN_PASSWORD', 'Admin12345!'),
+                    'name' => 'Administrador CuscoGO',
+                    'role' => User::ROL_ADMIN,
+                ],
+                [
+                    'email' => (string) env('SEED_TURISTA_EMAIL', 'turista@cuscogo.test'),
+                    'password' => (string) env('SEED_TURISTA_PASSWORD', 'Turista12345!'),
+                    'name' => 'Turista Demo',
+                    'role' => User::ROL_TURISTA,
+                ],
+            ];
 
-        User::query()->firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User'],
-        );
+            foreach ($usuarios as $usuario) {
+                User::query()->firstOrCreate(
+                    ['email' => $usuario['email']],
+                    [
+                        'name' => $usuario['name'],
+                        'password' => Hash::make($usuario['password']),
+                        'role' => $usuario['role'],
+                    ],
+                );
+            }
+        }
 
         $this->call(SitioSeeder::class);
 

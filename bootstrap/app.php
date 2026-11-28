@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\CabecerasSeguridad;
+use App\Http\Middleware\RoleMiddleware;
+use App\Http\Middleware\SecurityHeaders;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,8 +21,26 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Cabeceras de seguridad en todas las respuestas (CUS-04, hallazgos de ZAP).
-        $middleware->append(\App\Http\Middleware\CabecerasSeguridad::class);
+        $middleware->append(CabecerasSeguridad::class);
+        $middleware->append(SecurityHeaders::class);
+        $middleware->alias(['role' => RoleMiddleware::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(static function (AuthenticationException $exception, Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'exitoso' => false,
+                    'mensaje' => 'No autorizado.',
+                ], 401);
+            }
+        });
+
+        $exceptions->render(static function (AuthorizationException $exception, Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'exitoso' => false,
+                    'mensaje' => 'Acceso denegado.',
+                ], 403);
+            }
+        });
     })->create();

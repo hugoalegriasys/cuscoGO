@@ -29,6 +29,8 @@ class TelemetriaFeatureTest extends TestCase
     {
         parent::setUp();
 
+        $this->autenticarComoAdmin();
+
         // Las vistas usan @vite; el manifest no es necesario en pruebas.
         $this->withoutVite();
 

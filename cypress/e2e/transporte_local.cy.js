@@ -42,6 +42,10 @@ const calcular = (tipo, pasajeros, precio) => {
 };
 
 describe('CUS-04: Cálculo del Costo del Transporte Turístico', () => {
+    beforeEach(() => {
+        cy.loginComoTurista();
+    });
+
     /**
      * Given: El navegador abre el formulario de cálculo en /transporte/calcular con la ruta, el tipo, los pasajeros y el precio visibles.
      * When: El usuario elige BUS_COLECTIVO, escribe 2 pasajeros y S/ 35, y pulsa Calcular.

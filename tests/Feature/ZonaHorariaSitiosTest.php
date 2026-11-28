@@ -25,6 +25,8 @@ class ZonaHorariaSitiosTest extends TestCase
     {
         parent::setUp();
 
+        $this->autenticarComoAdmin();
+
         // El layout del catálogo carga los assets compilados con Vite.
         $this->withoutVite();
     }

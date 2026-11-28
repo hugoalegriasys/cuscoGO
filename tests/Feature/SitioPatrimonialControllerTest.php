@@ -30,6 +30,8 @@ class SitioPatrimonialControllerTest extends TestCase
     {
         parent::setUp();
 
+        $this->autenticarComoAdmin();
+
         // El layout comparte los mismos assets Vite que el resto de las vistas.
         $this->withoutVite();
 

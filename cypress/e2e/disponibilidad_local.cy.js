@@ -54,6 +54,10 @@ const verificarResultadoDesplegado = () => {
 };
 
 describe('CUS-03: Evaluación de Estado de Operatividad', () => {
+    beforeEach(() => {
+        cy.loginComoTurista();
+    });
+
     /**
      * Given: El navegador abre el formulario de disponibilidad en /sitios/disponibilidad con la hora actual, la apertura y el cierre visibles.
      * When: El usuario escribe la hora 10:00, el horario 09:00-17:00 y pulsa Evaluar.
