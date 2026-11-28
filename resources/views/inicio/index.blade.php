@@ -16,6 +16,19 @@
                 Autoriza tu ubicación para ordenar los destinos por distancia. Si no lo haces, usamos la Plaza de Armas como referencia.
             </p>
 
+            {{-- La Plaza de Armas es el ancla visual y geográfica del flujo. --}}
+            <div class="relative mt-6 h-56 overflow-hidden rounded-2xl border border-surface-container-highest bg-surface-container sm:h-64">
+                <img src="{{ asset('images/plaza_de_armas.jpg') }}"
+                     alt="Plaza de Armas del Cusco"
+                     class="h-full w-full object-cover"
+                     loading="eager"
+                     decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/10 to-transparent"></div>
+                <span class="absolute bottom-3 left-4 rounded-full bg-surface/85 px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest text-primary shadow-sm backdrop-blur-sm">
+                    Plaza de Armas del Cusco
+                </span>
+            </div>
+
             <button id="btn-geolocalizar" type="button"
                     class="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-label-md text-label-md font-semibold text-on-primary shadow-sm transition-colors hover:bg-primary-container"
                     data-cy="btn-geolocalizar">

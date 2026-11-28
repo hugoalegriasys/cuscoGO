@@ -12,6 +12,11 @@ declare(strict_types=1);
  */
 return [
     'imagenes' => [
+        /*
+         * La Plaza de Armas del flujo unificado ya tiene fotografía propia en
+         * public/images; antes caía en el ícono de respaldo por faltar la clave.
+         */
+        'plaza-de-armas-cusco' => 'plaza_de_armas.jpg',
         'machu-picchu' => 'machu-picchu-3.jpg',
         'qorikancha' => 'Qoricancha.jpg',
         'sacsayhuaman' => 'sacsayhuaman.jpg',

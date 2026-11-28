@@ -63,6 +63,27 @@ final class FlujoUnificadoTest extends TestCase
     }
 
     #[Test]
+    public function la_plaza_de_armas_muestra_su_fotografia_en_la_portada_y_la_ficha(): void
+    {
+        // Given: el sitio de referencia del mapa tiene su nombre y slug públicos.
+        $sitio = Sitio::factory()->create([
+            'nombre' => 'Plaza de Armas Cusco',
+            'slug' => 'plaza-de-armas-cusco',
+            'latitud' => -13.5167,
+            'longitud' => -71.9781,
+            'activo' => true,
+        ]);
+
+        // When: se abren la portada y su ficha integral.
+        $portada = $this->get(route('inicio'));
+        $ficha = $this->get(route('sitios.detalle', $sitio->slug));
+
+        // Then: ambas páginas referencian la foto real en lugar del ícono de respaldo.
+        $portada->assertOk()->assertSee('images/plaza_de_armas.jpg', false);
+        $ficha->assertOk()->assertSee('images/plaza_de_armas.jpg', false);
+    }
+
+    #[Test]
     public function la_ficha_publica_reune_historia_horarios_aforo_transporte_y_resenas(): void
     {
         // Given: un sitio con contenido editorial, coordenadas y horario de hoy.
