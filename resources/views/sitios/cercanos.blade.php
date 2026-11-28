@@ -12,33 +12,17 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-surface text-body-md text-on-surface antialiased">
-    <header class="fixed top-0 z-50 w-full border-b border-surface-container-highest bg-surface/90 shadow-[0_1px_8px_rgba(0,0,0,0.02)] backdrop-blur-md">
-        <div class="mx-auto flex h-20 max-w-275 items-center justify-between px-6">
-            <a href="{{ url('/') }}" class="flex items-center gap-3">
-                <span class="flex items-center justify-center text-primary-container">
-                    <svg class="h-6 w-6 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3 19h18M5 15h14M7 11h10M9 7h6M11 3h2" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                </span>
-                <span class="font-headline-md text-headline-md tracking-tight text-primary">Cusco<span class="font-normal italic text-secondary">Go</span></span>
-            </a>
-            <div class="flex items-center gap-3">
-                <div class="inline-flex items-center gap-2 rounded-full border border-surface-container-highest bg-surface-container-highest px-3 py-1.5 font-label-sm text-label-sm tracking-wide text-on-surface-variant">
-                    <span class="h-1.5 w-1.5 rounded-full bg-primary-container animate-pulse"></span>
-                    <span>GEOLOCALIZACIÓN · HAVERSINE</span>
-                </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" data-cy="logout-button" class="rounded-lg px-3 py-2 font-label-sm text-label-sm text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Cerrar sesión</button>
-                </form>
-            </div>
-        </div>
-    </header>
+    {{-- Cabecera única: el menú de módulos y el usuario viven en el partial. --}}
+    @include('partials.navbar')
 
     <main class="min-h-[calc(100vh-80px)] w-full bg-surface pt-20">
         <div class="mx-auto max-w-275 px-6 py-8">
             <header class="flex w-full flex-col items-start pb-6 pt-1">
                 <p class="font-label-md text-label-md uppercase tracking-wider text-secondary">CUS-05 · Búsqueda de Sitios por Cercanía (Geolocalización / GPS)</p>
+                <div class="mt-3 inline-flex items-center gap-2 rounded-full border border-surface-container-highest bg-surface-container-highest px-3 py-1.5 font-label-sm text-label-sm tracking-wide text-on-surface-variant">
+                    <span class="h-1.5 w-1.5 rounded-full bg-primary-container animate-pulse"></span>
+                    <span>GEOLOCALIZACIÓN · HAVERSINE</span>
+                </div>
                 <h1 class="mt-3 max-w-3xl text-left font-headline-lg text-headline-lg tracking-tight text-on-surface">Descubre qué hay cerca de ti</h1>
                 <p class="mt-2 max-w-2xl text-body-lg text-on-surface-variant">Indica tu ubicación y el radio de búsqueda para ordenar los sitios turísticos de menor a mayor distancia.</p>
             </header>
