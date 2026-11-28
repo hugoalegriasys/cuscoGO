@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AforoVistaController;
 use App\Http\Controllers\CercaniaController;
 use App\Http\Controllers\DisponibilidadController;
 use App\Http\Controllers\SitioPatrimonialController;
@@ -32,6 +33,9 @@ Route::bind('sitio', static function (string $valor, RoutingRoute $ruta): Sitio|
 Route::get('/', function () {
     return view('welcome');
 });
+
+// CUS-01: pantalla pública del aforo. Se añade aparte para no tocar la ruta welcome.
+Route::get('/aforo', [AforoVistaController::class, 'index'])->name('aforo.index');
 
 Route::prefix('sitios')->name('sitios.')->group(function (): void {
     /*

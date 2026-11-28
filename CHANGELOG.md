@@ -3,7 +3,42 @@
 Registro de cambios notables del proyecto **cuscoGO**.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [CUS-03] - 2026-11-10 - Evaluación de Estado de Operatividad
+## [Imágenes y catálogo] - 2026-11-28 - Unificación visual, patrimonio arqueológico y zona horaria
+
+### 📢 Reporte de Cambios y Documentación de Implementación
+
+#### 1. Archivos Creados / Modificados:
+- `62d9f1d` (`fix(sitios): corrige zona horaria del catálogo a America/Lima`) -> Modificación - `.env.example` añade `APP_TIMEZONE=America/Lima`; `config/app.php` cambia `'timezone' => 'UTC'` por `env('APP_TIMEZONE', 'America/Lima')`; creación de `tests/Feature/ZonaHorariaSitiosTest.php` con 2 pruebas `Given / When / Then` para 17:00 UTC -> 12:00.
+- `1698ae6` (`feat(sitios): unifica diseño y agrega patrimonio arqueológico con imágenes`) -> Creación / modificación - 30 archivos, 826 inserciones y 296 eliminaciones: `config/sitios_imagenes.php`, `database/seeders/DatabaseSeeder.php`, 16 fotografías en `public/images`, vistas unificadas de catálogo/formulario/disponibilidad/telemetría/transporte, `resources/views/sitios/partials/imagen.blade.php`, `tests/Feature/SitioPatrimonialControllerTest.php` y `tests/Feature/SitiosImagenesTest.php`.
+- `f44408e` (`docs: documenta compilación de Vite y verificación de imágenes`) -> Modificación - `README.md`: `npm ci`, paso obligatorio `npm run build`, nota sobre `public/build` ignorado por Git y verificación de fotos versionadas en `public/images` desde `main`.
+- `docs/GESTION_IMAGENES_Y_CATALOGO.md` -> Creación - documentación técnica del catálogo de 17 sitios, mapa de 16 imágenes por slug, fallback visual, zona horaria, contratos HTTP `200`/`422`/`503`, matriz `Given / When / Then` y evidencia QA.
+- `docs/historias/CUS-03-disponibilidad.md`, `docs/historias/CUS-04-transporte.md`, `docs/historias/CUS-05-cercania.md` y `docs/historias/CUS-06-telemetria-iot.md` -> Actualización - resultados globales alineados con la ejecución actual: 171 pruebas PHPUnit y 17/17 escenarios Cypress.
+
+#### 2. Resumen de Decisiones Técnicas y Arquitectura:
+- El catálogo usa `America/Lima` por defecto para que «Consultado a las» y los relojes coincidan con la hora local del Cusco.
+- Las fotografías se resuelven por `Str::slug($sitio->nombre)` contra `sitios_imagenes.imagenes`; si no hay entrada o falla la carga, se conserva el degradado institucional y el ícono `account_balance`.
+- El catálogo siembra 17 sitios reales del Cusco (12 arqueológicos y 5 museos) con `updateOrCreate` por `nombre`; el mapa de imágenes cubre 16 de esos sitios y deja `Museo Nacional de Arqueología` sin foto para verificar el fallback.
+- `sitios_patrimoniales`, `sitios` y las factories de pruebas son conjuntos distintos: por eso el catálogo ve 17 sitios, la disponibilidad/telemetría ve 6 sitios operativos y cada prueba crea solo el subconjunto que necesita.
+- La vista de disponibilidad prepara el mismo mapa imagen/sitio y muestra la vista previa al seleccionar un sitio; el mapa se serializa con `@json($imagenesPorOpcion)` y se indexa por `id`.
+- El layout usa tipografía editorial Manrope/Newsreader, paleta crema/verde y assets Vite/Tailwind; por eso `public/build` debe compilarse localmente mientras `public/images` sí está versionado.
+- Las pruebas nuevas y existentes siguen el estilo `Given / When / Then` en comentarios y docblocks.
+
+#### 3. Cambios en Base de Datos:
+- Sin migraciones nuevas en estos commits.
+- `database/seeders/DatabaseSeeder.php` amplía el catálogo a 17 sitios patrimoniales y mantiene `updateOrCreate` por `nombre` para no duplicar ni borrar registros previos.
+- `database/seeders/SitioSeeder.php` conserva 6 sitios operativos con `sensor_id`, coordenadas cuando aplica, lecturas históricas y horarios semanales.
+
+#### 4. Comandos de Verificación para el Desarrollador:
+```bash
+npm ci
+npm run build
+php artisan migrate:fresh --seed
+php artisan test
+php artisan serve
+npx cypress run
+```
+
+**Resultado de la suite completa:** 171 pruebas PHPUnit passing / 502 aserciones y 17/17 escenarios Cypress passing; `npm run build` exitoso.
 
 ### 📢 Reporte de Cambios y Documentación de Implementación
 

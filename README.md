@@ -38,19 +38,28 @@
 
 ```bash
 # 1. Clonar el repositorio e instalar dependencias
-git clone [https://github.com/tu-usuario/cuscogo.git](https://github.com/tu-usuario/cuscogo.git)
-cd cuscogo
+git clone https://github.com/hugoalegriasys/cuscoGO.git
+cd cuscoGO
 composer install
+npm ci
 
 # 2. Configurar variables de entorno
 cp .env.example .env
 php artisan key:generate
 
-# 3. Migraciones y Seeders (Sitios de Cusco y Tarifas Base)
+# 3. Compilar los assets de Vite/Tailwind (necesario para los estilos)
+npm run build
+
+# 4. Migraciones y Seeders (Sitios de Cusco y Tarifas Base)
 php artisan migrate --seed
 
-# 4. Configurar Laravel Sanctum
+# 5. Configurar Laravel Sanctum
 php artisan install:api
 
-# 5. Iniciar el servidor
+# 6. Iniciar el servidor
 php artisan serve
+```
+
+> **Importante:** `public/build` está ignorado por Git, por lo que el CSS/JS compilado no se versiona. Si al abrir `/sitios` aparece `Vite manifest not found` o la página carga sin estilos, ejecuta `npm ci && npm run build` (en Windows: `copy .env.example .env` para el paso 2).
+>
+> Las fotografías **sí están versionadas** en `public/images`. Si no ves las imágenes, confirma que estás en la rama `main` (`git branch --show-current`) y que hiciste `git pull origin main`; la rama `feature/CUS-04-pruebas-seguridad` no contiene estos cambios.

@@ -30,6 +30,9 @@ class SitioPatrimonialControllerTest extends TestCase
     {
         parent::setUp();
 
+        // El layout comparte los mismos assets Vite que el resto de las vistas.
+        $this->withoutVite();
+
         $this->datosValidos = [
             'nombre' => 'Qorikancha',
             'direccion' => 'Calle Santo Domingo, Cusco',
