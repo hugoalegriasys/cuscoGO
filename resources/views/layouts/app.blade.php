@@ -1,3 +1,4 @@
+{{-- Layout maestro del flujo unificado: una sola cabecera para mapa, fichas y panel. --}}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,6 +18,7 @@
 
     <header class="fixed top-0 z-50 w-full border-b border-surface-container-highest bg-surface/90 shadow-[0_1px_8px_rgba(1,54,38,0.03)] backdrop-blur-md">
         <div class="mx-auto flex h-20 max-w-275 items-center justify-between px-6">
+            {{-- El logo vuelve siempre al inicio: es el ancla del flujo unificado. --}}
             <a href="{{ url('/') }}" class="flex items-center gap-3">
                 <span class="flex items-center justify-center text-primary-container">
                     <svg class="h-6 w-6 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true">
@@ -29,6 +31,10 @@
                 </span>
             </a>
             <nav class="flex items-center gap-2 font-label-md text-label-md" aria-label="Navegación principal">
+                {{-- Explorar Mapa está presente en toda la app, incluso dentro del panel. --}}
+                <a href="{{ route('inicio') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">
+                    Explorar Mapa
+                </a>
                 @guest
                     <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Iniciar sesión</a>
                     <a href="{{ route('register') }}" class="group inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 font-medium tracking-wide text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md">
@@ -37,12 +43,10 @@
                     </a>
                 @else
                     @if (auth()->user()->esAdmin())
+                        {{-- Panel Admin del flujo nuevo; las rutas CUS-03/CUS-06 se conservan abajo. --}}
+                        <a href="{{ route('admin.sitios.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Panel Admin</a>
                         <a href="{{ route('sitios.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Sitios Patrimoniales</a>
                         <a href="{{ route('sitios.telemetria.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Telemetría</a>
-                        <a href="{{ route('sitios.create') }}" class="group inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 font-medium tracking-wide text-on-primary shadow-sm transition-all duration-200 hover:bg-primary-container hover:shadow-md">
-                            Registrar Sitio
-                            <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
-                        </a>
                     @else
                         <a href="{{ route('sitios.disponibilidad.index') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Disponibilidad</a>
                         <a href="{{ route('sitios.cercanos') }}" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary">Sitios cercanos</a>
@@ -50,6 +54,7 @@
                     @endif
 
                     <span class="hidden font-label-sm text-label-sm text-on-surface-variant sm:inline">{{ auth()->user()->name }}</span>
+                    {{-- Cerrar sesión es POST + CSRF: el mismo contrato que Cypress ya verifica. --}}
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="rounded-lg px-3 py-2 font-medium tracking-wide text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary" data-cy="logout-button">
@@ -77,6 +82,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
                         </svg>
                     </button>
+                </div>
+            @endif
+
+            {{-- Mensajes de las acciones del flujo unificado (panel y reseñas). --}}
+            @if (session('estado'))
+                <div class="mb-6 rounded-xl border border-primary/20 bg-primary-fixed/25 px-4 py-3 font-body-sm text-body-sm text-primary">
+                    {{ session('estado') }}
                 </div>
             @endif
 

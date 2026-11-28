@@ -68,21 +68,22 @@
     --text-display-mobile--letter-spacing: -0.015em;
     --text-display-mobile--font-weight: 400;
 
-    --color-surface: #fff8f5;
-    --color-surface-bright: #fff8f5;
+    /* Flujo unificado: lienzo crema y verde bosque, con Newsreader/Manrope. */
+    --color-surface: #faf6f0;
+    --color-surface-bright: #faf6f0;
     --color-surface-dim: #e0d8d5;
     --color-surface-variant: #e9e1dd;
-    --color-surface-container: #f4ece8;
-    --color-surface-container-low: #faf2ee;
+    --color-surface-container: #f1ebe2;
+    --color-surface-container-low: #faf6f0;
     --color-surface-container-lowest: #ffffff;
     --color-surface-container-high: #eee7e3;
     --color-surface-container-highest: #e9e1dd;
     --color-on-surface: #1e1b19;
     --color-on-surface-variant: #414944;
     --color-on-background: #1e1b19;
-    --color-background: #fff8f5;
-    --color-primary: #013626;
-    --color-primary-container: #1e4d3b;
+    --color-background: #faf6f0;
+    --color-primary: #0f3d2e;
+    --color-primary-container: #1e5a45;
     --color-primary-fixed: #bbeed5;
     --color-primary-fixed-dim: #a0d1b9;
     --color-on-primary: #ffffff;

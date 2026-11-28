@@ -28,6 +28,11 @@ class SitioSeeder extends Seeder
             'PA-05' => 55,
         ];
 
+        /*
+         * Flujo unificado: cada sitio lleva una descripción general y una
+         * historia breve y verificable. La capacidad de referencia se usa en
+         * la ficha cuando el proveedor IoT solo informa ocupación.
+         */
         $sitios = [
             [
                 'nombre' => 'Plaza de Armas Cusco',
@@ -37,7 +42,9 @@ class SitioSeeder extends Seeder
                 'ubicacion' => 'Centro historico de Cusco',
                 'latitud' => -13.5167,
                 'longitud' => -71.9781,
-                'descripcion' => 'Plaza principal de la ciudad del Cusco.',
+                'descripcion' => 'Corazón de la ciudad: soportales coloniales, iglesias y murales que hoy albergan cafés y galerías.',
+                'historia' => 'Se levanta sobre el antiguo Huacaypata, plaza ceremonial del Cusco incaico. Tras la fundación española de 1534 se edificaron la Catedral y la Iglesia de la Sociedad, dando forma al conjunto colonial actual.',
+                'capacidad' => 500,
             ],
             [
                 'nombre' => 'Qorikancha',
@@ -47,7 +54,9 @@ class SitioSeeder extends Seeder
                 'ubicacion' => 'Av. El Sol, Cusco',
                 'latitud' => -13.5200,
                 'longitud' => -71.9750,
-                'descripcion' => 'Templo inca del Sol y convento de Santo Domingo.',
+                'descripcion' => 'Templo del Sol y convento de Santo Domingo: piedra inca y arquitectura colonial en un mismo recinto.',
+                'historia' => 'Fue el templo principal del dios Inti y centro religioso del imperio. Sus muros, recubiertos originalmente con láminas de oro, sirvieron de cimentación al convento de Santo Domingo tras la conquista.',
+                'capacidad' => 250,
             ],
             [
                 'nombre' => 'Sacsayhuaman',
@@ -57,7 +66,9 @@ class SitioSeeder extends Seeder
                 'ubicacion' => 'Zona norte de Cusco',
                 'latitud' => -13.5098,
                 'longitud' => -71.9817,
-                'descripcion' => 'Complejo arqueologico inca ubicado sobre la ciudad del Cusco.',
+                'descripcion' => 'Fortaleza ceremonial con terrazas y muros de piedra megalítica sobre la ciudad del Cusco.',
+                'historia' => 'Su construcción se atribuye a Pachacútec y se terminó bajo Túpac Inca Yupanqui. Los bloques de más de 100 toneladas encajados sin mortero muestran la ingeniería inca; el sitio fue escenario de la resistencia durante el sitio de Cusco.',
+                'capacidad' => 400,
             ],
             [
                 'nombre' => 'Museo de Arte Religioso',
@@ -65,7 +76,9 @@ class SitioSeeder extends Seeder
                 'sensor_id' => 'MA-06',
                 'categoria' => 'Museo',
                 'ubicacion' => 'Plaza Nazarenas, Cusco',
-                'descripcion' => 'Coleccion de arte colonial y religioso del Cusco.',
+                'descripcion' => 'Colección de pintura, escultura y orfebrería colonial cusqueña en una casona señorial.',
+                'historia' => 'Ocupa el antiguo palacio de los marqueses de Oropesa, construido en el siglo XVII. Sus salas conservan techos de madera tallada y una destacada colección de arte religioso de la escuela cusqueña.',
+                'capacidad' => 120,
             ],
             [
                 'nombre' => 'Ollantaytambo',
@@ -75,7 +88,9 @@ class SitioSeeder extends Seeder
                 'ubicacion' => 'Valle Sagrado de los Incas',
                 'latitud' => -13.2584,
                 'longitud' => -72.2633,
-                'descripcion' => 'Fortaleza inca y pueblo tradicional del Valle Sagrado.',
+                'descripcion' => 'Fortaleza inca y pueblo vivo de calles empedradas en el Valle Sagrado.',
+                'historia' => 'Fue residencia de Pachacútec y punto clave del sistema de terrazas agrícolas del valle. Sus muros inconclusos y la puerta de la fortaleza testimonian la resistencia inca frente a los españoles en 1536.',
+                'capacidad' => 350,
             ],
             [
                 'nombre' => 'Machu Picchu',
@@ -85,7 +100,9 @@ class SitioSeeder extends Seeder
                 'ubicacion' => 'Distrito de Machupicchu, Urubamba',
                 'latitud' => -13.1631,
                 'longitud' => -72.5450,
-                'descripcion' => 'Ciudadela inca declarada Patrimonio de la Humanidad.',
+                'descripcion' => 'Ciudadela inca de terrazas, templos y miradores declarada Patrimonio de la Humanidad por la UNESCO.',
+                'historia' => 'Construida hacia 1450 como residencia real de Pachacútec, permaneció oculta a los cronistas coloniales. Fue dada a conocer internacionalmente por Hiram Bingham en 1911 y es hoy uno de los principales destinos de América del Sur.',
+                'capacidad' => 1000,
             ],
         ];
 

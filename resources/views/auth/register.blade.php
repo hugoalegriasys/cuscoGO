@@ -1,3 +1,4 @@
+{{-- Registro público: siempre crea turistas; el rol admin solo se asigna por seeder. --}}
 @extends('layouts.app')
 
 @section('titulo', 'Crear cuenta · cuscoGO')

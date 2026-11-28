@@ -47,7 +47,13 @@ class EloquentResenaRepository implements ResenaRepository
      */
     public function obtenerPorSitio(int $sitioId): array
     {
+        /*
+         * with('usuario') evita una consulta por reseña al mostrar el nombre
+         * del autor en la ficha integral; con withTrashed implícito no hace
+         * falta porque la relación es nullable para reseñas históricas.
+         */
         return Resena::query()
+            ->with('usuario')
             ->where('sitio_id', $sitioId)
             ->latest()
             ->get()
@@ -61,7 +67,7 @@ class EloquentResenaRepository implements ResenaRepository
      * manipulado por el cliente no entra aquí porque el controlador construye
      * el array a partir de la URL (CS-01).
      *
-     * @param  array{sitio_id: int, calificacion: int, comentario: string}  $datos
+     * @param  array{sitio_id: int, calificacion: int, comentario: string, user_id?: int|null}  $datos
      */
     public function guardar(array $datos): Resena
     {

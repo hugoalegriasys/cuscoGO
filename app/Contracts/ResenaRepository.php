@@ -37,7 +37,10 @@ interface ResenaRepository
     /**
      * Guarda una nueva reseña ya validada por el servicio.
      *
-     * @param  array{sitio_id: int, calificacion: int, comentario: string}  $datos
+     * El autor es opcional por compatibilidad con las reseñas anónimas
+     * históricas; en la ficha integral siempre se envía desde la sesión.
+     *
+     * @param  array{sitio_id: int, calificacion: int, comentario: string, user_id?: int|null}  $datos
      */
     public function guardar(array $datos): Resena;
 }

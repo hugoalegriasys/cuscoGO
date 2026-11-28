@@ -78,11 +78,17 @@ class ResenaService
      * separado, nunca dentro del array masivo, para que el cliente no pueda
      * decidir a qué sitio pertenece la reseña (CS-01). El comentario se guarda
      * recortado con trim(); el contenido se escapa al pintarse en Blade (CS-02).
+     * El cuarto argumento es opcional: cuando la ficha integral exige login,
+     * el controlador pasa auth()->id() para atribuir la reseña al visitante.
      *
      * @throws InvalidArgumentException cuando la calificación o el comentario son inválidos
      */
-    public function registrarResena(int $sitioId, int $calificacion, string $comentario): Resena
-    {
+    public function registrarResena(
+        int $sitioId,
+        int $calificacion,
+        string $comentario,
+        ?int $userId = null,
+    ): Resena {
         if (! $this->validarCalificacion($calificacion)) {
             throw new InvalidArgumentException('La calificación debe estar entre 1 y 5.');
         }
@@ -91,11 +97,22 @@ class ResenaService
             throw new InvalidArgumentException('El comentario no puede estar vacío.');
         }
 
-        return $this->resenaRepository->guardar([
+        /*
+         * Flujo unificado: el autor llega como argumento separado desde la
+         * sesión (auth()->id()). Es opcional para no romper la ruta numérica
+         * histórica de CUS-02, que admite reseñas de visitantes anónimos.
+         */
+        $datos = [
             'sitio_id' => $sitioId,
             'calificacion' => $calificacion,
             'comentario' => trim($comentario),
-        ]);
+        ];
+
+        if ($userId !== null) {
+            $datos['user_id'] = $userId;
+        }
+
+        return $this->resenaRepository->guardar($datos);
     }
 
     /**

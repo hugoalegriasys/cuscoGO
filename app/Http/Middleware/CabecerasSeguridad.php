@@ -63,10 +63,15 @@ class CabecerasSeguridad
          */
         $csp = implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net".$vite,
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net".$vite,
+            /*
+             * El mapa del flujo unificado carga Leaflet desde unpkg y sus
+             * teselas desde OpenStreetMap. Se permiten esos orígenes concretos
+             * para que el CSP no rompa la funcionalidad principal.
+             */
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com".$vite,
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://unpkg.com".$vite,
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.bunny.net",
-            "img-src 'self' data:",
+            "img-src 'self' data: https:",
             "connect-src 'self'".$vite.$viteWs,
             "object-src 'none'",
             "base-uri 'self'",

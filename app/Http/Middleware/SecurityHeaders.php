@@ -31,8 +31,12 @@ final class SecurityHeaders
             "object-src 'none'",
             "frame-ancestors 'none'",
             "form-action 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net".$origenVite,
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net".$origenVite,
+            /*
+             * Leaflet se sirve desde unpkg y sus teselas desde OpenStreetMap;
+             * sin esta lista blanca el CSP deja el mapa en blanco.
+             */
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com".$origenVite,
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://unpkg.com".$origenVite,
             "font-src 'self' data: https://fonts.gstatic.com https://fonts.bunny.net",
             "img-src 'self' data: https:",
             "connect-src 'self'".$origenVite.$viteWs,

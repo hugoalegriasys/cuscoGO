@@ -48,4 +48,22 @@ class CabecerasSeguridadTest extends TestCase
         $respuesta->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->assertNotNull($respuesta->headers->get('Content-Security-Policy'));
     }
+
+    /**
+     * Given: la portada del flujo unificado usa Leaflet y teselas externas.
+     * When: se abre la portada.
+     * Then: el CSP permite los recursos del mapa y el contenedor tiene altura.
+     */
+    public function test_la_portada_permite_cargar_leaflet_y_teselas_del_mapa(): void
+    {
+        // When
+        $respuesta = $this->get(route('inicio'));
+        $csp = (string) $respuesta->headers->get('Content-Security-Policy');
+
+        // Then
+        $respuesta->assertOk();
+        $this->assertStringContainsString('https://unpkg.com', $csp);
+        $this->assertStringContainsString("img-src 'self' data: https:", $csp);
+        $respuesta->assertSee('h-[26rem]', false);
+    }
 }

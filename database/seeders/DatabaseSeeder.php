@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Siembra usuarios demo, sitios operativos y el catálogo patrimonial.
      */
     public function run(): void
     {
@@ -32,6 +32,23 @@ class DatabaseSeeder extends Seeder
                     'email' => (string) env('SEED_TURISTA_EMAIL', 'turista@cuscogo.test'),
                     'password' => (string) env('SEED_TURISTA_PASSWORD', 'Turista12345!'),
                     'name' => 'Turista Demo',
+                    'role' => User::ROL_TURISTA,
+                ],
+                /*
+                 * Flujo unificado: credenciales documentadas para probar roles
+                 * desde el navegador. Se mantienen además las cuentas .test
+                 * porque Cypress y las pruebas históricas las usan como fallback.
+                 */
+                [
+                    'email' => 'admin@cuscogo.pe',
+                    'password' => 'password',
+                    'name' => 'Administrador cuscoGO',
+                    'role' => User::ROL_ADMIN,
+                ],
+                [
+                    'email' => 'turista@cuscogo.pe',
+                    'password' => 'password',
+                    'name' => 'Turista cuscoGO',
                     'role' => User::ROL_TURISTA,
                 ],
             ];

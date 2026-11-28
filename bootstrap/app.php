@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\CabecerasSeguridad;
+use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\RoleMiddleware;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -27,7 +28,15 @@ return Application::configure(basePath: dirname(__DIR__))
          */
         $middleware->append(CabecerasSeguridad::class);
         $middleware->append(SecurityHeaders::class);
-        $middleware->alias(['role' => RoleMiddleware::class]);
+        /*
+         * Flujo unificado: 'admin' protege /admin/sitios con una regla simple
+         * (sesión + role=admin). El alias 'role' se conserva para las rutas
+         * históricas de CUS-03/CUS-05/CUS-06 y sus pruebas.
+         */
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+            'admin' => EnsureUserIsAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(static function (AuthenticationException $exception, Request $request) {

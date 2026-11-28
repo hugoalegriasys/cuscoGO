@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * Sitio operativo del flujo turístico (CUS-01/03/04/05/06 y ficha integral).
+ *
+ * Es distinto de SitioPatrimonial: aquí viven el slug público, el sensor IoT,
+ * las coordenadas GPS y ahora también el contenido editorial (historia), la
+ * fotografía subida por el admin y la capacidad de referencia del aforo.
+ */
 class Sitio extends Model
 {
     use HasFactory;
@@ -28,6 +35,9 @@ class Sitio extends Model
         'latitud',
         'longitud',
         'descripcion',
+        'historia',
+        'imagen',
+        'capacidad',
         'activo',
     ];
 
@@ -45,7 +55,19 @@ class Sitio extends Model
             'latitud' => 'float',
             'longitud' => 'float',
             'distancia_km' => 'float',
+            'capacidad' => 'integer',
         ];
+    }
+
+    /**
+     * Reseñas públicas del sitio, ordenadas por fecha en el repositorio.
+     *
+     * La relación existe para la ficha integral: el controlador la consulta a
+     * través de ResenaService para no duplicar reglas de negocio en el modelo.
+     */
+    public function resenas(): HasMany
+    {
+        return $this->hasMany(Resena::class);
     }
 
     public function horarios(): HasMany

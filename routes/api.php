@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\SitioAforoController;
+use App\Http\Controllers\Api\SitioUnificadoController;
 use App\Http\Controllers\AutenticacionApiController;
 use App\Http\Controllers\CercaniaController;
 use App\Http\Controllers\DisponibilidadController;
@@ -58,3 +59,16 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function (): void {
  */
 Route::get('/sitios/{sitioId}/aforo', [SitioAforoController::class, 'show'])
     ->name('api.sitios.aforo');
+
+/*
+ * Flujo unificado: lecturas públicas de apoyo para la ficha del sitio.
+ * No sustituyen ni modifican los contratos autenticados de CUS-05/CUS-06.
+ * El binding por slug se resuelve con el mismo Route::bind de routes/web.php.
+ */
+Route::get('/sitios/{sitio:slug}/aforo-detalle', [SitioUnificadoController::class, 'aforo'])
+    ->where('sitio', '^(?!\d+$)[a-z0-9-]+$')
+    ->name('api.sitios.unificado.aforo');
+
+Route::get('/sitios/{sitio:slug}/transporte-desde', [SitioUnificadoController::class, 'transporte'])
+    ->where('sitio', '^(?!\d+$)[a-z0-9-]+$')
+    ->name('api.sitios.unificado.transporte');

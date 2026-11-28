@@ -1,3 +1,4 @@
+{{-- Login del flujo unificado: comparte el layout y conserva los data-cy de Cypress. --}}
 @extends('layouts.app')
 
 @section('titulo', 'Iniciar sesión · cuscoGO')
