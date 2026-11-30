@@ -1,0 +1,535 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "count": 188,
+            "rate": 1.9634260453120738
+        },
+        "iteration_duration": {
+            "max": 34166.3645,
+            "p(90)": 34166.3645,
+            "p(95)": 34166.3645,
+            "avg": 34166.3645,
+            "min": 34166.3645,
+            "med": 34166.3645
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 125,
+            "value": 0
+        },
+        "vus_max": {
+            "max": 20,
+            "value": 20,
+            "min": 20
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 9761.9317,
+            "p(90)": 9500.091400000001,
+            "p(95)": 9624.0311,
+            "avg": 5520.304209600001,
+            "min": 437.142,
+            "med": 5807.3457
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0
+        },
+        "iterations": {
+            "count": 1,
+            "rate": 0.010443755560170605
+        },
+        "http_req_blocked": {
+            "p(95)": 1.6010050000000005,
+            "avg": 1.0077957446808512,
+            "min": 0,
+            "med": 1.0953,
+            "max": 3.491,
+            "p(90)": 1.3773
+        },
+        "http_req_connecting": {
+            "avg": 0.8577382978723407,
+            "min": 0,
+            "med": 0.62025,
+            "max": 3.491,
+            "p(90)": 1.3113400000000006,
+            "p(95)": 1.4912950000000005
+        },
+        "data_received": {
+            "count": 2896381,
+            "rate": 30249.095173122496
+        },
+        "http_req_duration": {
+            "med": 6057.52635,
+            "max": 9761.9317,
+            "p(90)": 9548.682330000001,
+            "p(95)": 9613.40927,
+            "avg": 5761.505271808511,
+            "min": 423.3841,
+            "thresholds": {
+                "p(95)<800": true
+            }
+        },
+        "http_req_sending": {
+            "p(90)": 0,
+            "p(95)": 0.5735450000000001,
+            "avg": 0.052931382978723414,
+            "min": 0,
+            "med": 0,
+            "max": 1.0849
+        },
+        "http_req_receiving": {
+            "avg": 5.322885106382977,
+            "min": 0.9125,
+            "med": 5.05065,
+            "max": 32.6923,
+            "p(90)": 6.2659,
+            "p(95)": 6.7433499999999995
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 362,
+            "thresholds": {
+                "rate>0.95": false
+            },
+            "value": 1
+        },
+        "http_req_waiting": {
+            "p(95)": 9605.71088,
+            "avg": 5756.129455319149,
+            "min": 417.8619,
+            "med": 6052.4007,
+            "max": 9757.6267,
+            "p(90)": 9543.302370000001
+        },
+        "group_duration": {
+            "max": 53417.4742,
+            "p(90)": 27693.62432,
+            "p(95)": 28062.30022,
+            "avg": 17732.08937209302,
+            "min": 1351.6134,
+            "med": 18124.718
+        },
+        "vus": {
+            "min": 0,
+            "max": 20,
+            "value": 2
+        },
+        "data_sent": {
+            "rate": 2154.79742219664,
+            "count": 206324
+        }
+    },
+    "setup_data": {
+        "webAdmin": {
+            "cookies": [
+                [
+                    "XSRF-TOKEN",
+                    "eyJpdiI6IlNwbVV2K2lyLzFiRW9XOFV5czR6M2c9PSIsInZhbHVlIjoiMlJCSE4zUkxVTzRtUU9ZQ3BndXpLTmZaOCtDcSttQ1pDUWlGVHFQM1MzMUp0V2p2WWlYU3R5TERyZ2EzMnM5SUxRNEdjOXA5S1N5YTdLTkN0eFN5SGpXUkNPSThtZHc0WkpzTkl0Z1NSUEkyais4VzFBQlVIOEt4eTVzeHkycGciLCJtYWMiOiI1NDExMzkwNmYwNWU2Y2Y1OGEwOTFjNjI5MzdkZDMzNjhhYjc1Yjg4MDc0MzE1YzJiZmU3ZjU0OTgxN2I1YTBmIiwidGFnIjoiIn0%3D"
+                ],
+                [
+                    "laravel-session",
+                    "eyJpdiI6InZkTUhzampmUlFHdE5LL0ZiSFNKc2c9PSIsInZhbHVlIjoiQ0sveWJLRkZSczNMZVFOKzRoM2ZBeVljSTdWQTdkTlo4V2ZQdzdPZmgwdGZkTU90SmRhK1BtTmlpMGJ1TFBFZVAzOHplZXRSZlg5TVMraXRuaTlvblJoK2xnR3IvR0lMUEU5V0JXM1dQZTJqTGNvTElSY1J4c0xRTXFXMmRFQXUiLCJtYWMiOiJlYzgzYjFlOTE2ZGFhMDdiNzhlNGIwZjlhNzgxNDMzMGMzM2UyNTY5ZjBkM2IyNmNkZDY4NmE3NjJjZjJhNjMyIiwidGFnIjoiIn0%3D"
+                ]
+            ],
+            "csrf": "2U1foSLj6lxlipvqToNfBf8ssrUCatSIGT6sfXpo"
+        },
+        "webTurista": {
+            "cookies": [
+                [
+                    "laravel-session",
+                    "eyJpdiI6IjJpT0VFNzN3U21FVWVxVE9UV0RPOHc9PSIsInZhbHVlIjoiUVJuNGFDUU5HTHUxT3lsVTNJK2hSVWRmc1pnVm9Rd2NMUDdPSGNta3pQcEozZzBsaERlamt3TkY0NXcxRmN4T01TVzQwUDlVUktTYUVaeUovR1lXM2p1L0tvUTNQMUZrN21XbmtEWER1aDFMaVlzeDlHcXQyQXNjbGIyNDhMOC8iLCJtYWMiOiJmMzQxYzZmOWZmOTUxMTljMDIxOWI3ZTUzZjQyNzhjZWI5ZDMzMzE5MmRiM2FiNWM5YTQwZjJjOGFmYWIyOGM1IiwidGFnIjoiIn0%3D"
+                ],
+                [
+                    "XSRF-TOKEN",
+                    "eyJpdiI6IjU2L1c3NE1XRVQrNzhZaXVaMUJnTVE9PSIsInZhbHVlIjoiU2dnd1JieHFrZUNsdVVPTzJUTjRKMEgwQWdhQ213OHB4ZXdEU3JDbHZ5T1dXWXJ5ODIzNVpCNmQwNFpva0hiTmN6VGJncXRsMlZVdmdEZ1dSZnI2S0JOeWkxb0s0dmlndUtjVmVnNThWa2hjZnVLbjhPSDZKN3pCK0plMUVnTHoiLCJtYWMiOiJkMzI1NzM1NWY3ZjJmMmI2YmJiMjJjZDMxMTE5NjMwODJkNzBmYzk1YTgzZDg3MTMwM2VjMTNkYjBjZmY0NDhkIiwidGFnIjoiIn0%3D"
+                ]
+            ],
+            "csrf": "WUUYQE3LhBNG04in8S5nMqoCUrAkD6ZEOuE2M0N2"
+        },
+        "sitioId": 1,
+        "tokenAdmin": "7|tpl1xSiFmzkQzBKXsj6F2gvpSNQOYV3JsolGA3Ee86d5960d",
+        "tokenTurista": "6|inW4sUIj1GKFNhdjhtMaQhGQuqPvkWkeFaheceVw723471b0"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "Vistas Web · públicas": {
+                "name": "Vistas Web · públicas",
+                "path": "::Vistas Web · públicas",
+                "id": "971ba9facd8fd5a2cb6bf8c2d757f44f",
+                "groups": {},
+                "checks": {
+                    "GET / → 200": {
+                        "id": "51add057ddff83b284e5df82690f72ce",
+                        "passes": 21,
+                        "fails": 0,
+                        "name": "GET / → 200",
+                        "path": "::Vistas Web · públicas::GET / → 200"
+                    },
+                    "GET / → 200 · sin HTTP 500": {
+                        "name": "GET / → 200 · sin HTTP 500",
+                        "path": "::Vistas Web · públicas::GET / → 200 · sin HTTP 500",
+                        "id": "6e956c31f69556c01ed314c9e712ae20",
+                        "passes": 21,
+                        "fails": 0
+                    },
+                    "GET /aforo → 200": {
+                        "name": "GET /aforo → 200",
+                        "path": "::Vistas Web · públicas::GET /aforo → 200",
+                        "id": "816a016ba30bdb185abbf2695cb951cf",
+                        "passes": 21,
+                        "fails": 0
+                    },
+                    "GET /aforo → 200 · sin HTTP 500": {
+                        "name": "GET /aforo → 200 · sin HTTP 500",
+                        "path": "::Vistas Web · públicas::GET /aforo → 200 · sin HTTP 500",
+                        "id": "d91a53aca380579f0ce0ee7bdda6e294",
+                        "passes": 21,
+                        "fails": 0
+                    },
+                    "GET /sitios/machu-picchu → 200": {
+                        "id": "01da3307e89033c2798fa26efa5393c3",
+                        "passes": 21,
+                        "fails": 0,
+                        "name": "GET /sitios/machu-picchu → 200",
+                        "path": "::Vistas Web · públicas::GET /sitios/machu-picchu → 200"
+                    },
+                    "GET /sitios/machu-picchu → 200 · sin HTTP 500": {
+                        "passes": 21,
+                        "fails": 0,
+                        "name": "GET /sitios/machu-picchu → 200 · sin HTTP 500",
+                        "path": "::Vistas Web · públicas::GET /sitios/machu-picchu → 200 · sin HTTP 500",
+                        "id": "464437496a739adc9b0b216ac3e7e00e"
+                    }
+                }
+            },
+            "CUS-03 · Operatividad / Disponibilidad": {
+                "name": "CUS-03 · Operatividad / Disponibilidad",
+                "path": "::CUS-03 · Operatividad / Disponibilidad",
+                "id": "2b69e4a96483aebda599d876aedac527",
+                "groups": {},
+                "checks": {
+                    "GET /sitios/disponibilidad (web turista) → 200": {
+                        "name": "GET /sitios/disponibilidad (web turista) → 200",
+                        "path": "::CUS-03 · Operatividad / Disponibilidad::GET /sitios/disponibilidad (web turista) → 200",
+                        "id": "5b58cc57c75ca3b199f230464cf3bd00",
+                        "passes": 19,
+                        "fails": 0
+                    },
+                    "GET /sitios/disponibilidad (web turista) → 200 · sin HTTP 500": {
+                        "passes": 19,
+                        "fails": 0,
+                        "name": "GET /sitios/disponibilidad (web turista) → 200 · sin HTTP 500",
+                        "path": "::CUS-03 · Operatividad / Disponibilidad::GET /sitios/disponibilidad (web turista) → 200 · sin HTTP 500",
+                        "id": "bdff05206c02fdb38cff0bd76a707cc7"
+                    },
+                    "POST /api/disponibilidad/evaluar → estado calculado": {
+                        "name": "POST /api/disponibilidad/evaluar → estado calculado",
+                        "path": "::CUS-03 · Operatividad / Disponibilidad::POST /api/disponibilidad/evaluar → estado calculado",
+                        "id": "080cc716452d955ee014f2939b79cdfd",
+                        "passes": 16,
+                        "fails": 0
+                    },
+                    "POST /api/disponibilidad/evaluar → estado calculado · sin HTTP 500": {
+                        "name": "POST /api/disponibilidad/evaluar → estado calculado · sin HTTP 500",
+                        "path": "::CUS-03 · Operatividad / Disponibilidad::POST /api/disponibilidad/evaluar → estado calculado · sin HTTP 500",
+                        "id": "5f823bd1226ef350d66ad6a155e770b0",
+                        "passes": 16,
+                        "fails": 0
+                    },
+                    "POST /api/disponibilidad/evaluar inválida → 422": {
+                        "name": "POST /api/disponibilidad/evaluar inválida → 422",
+                        "path": "::CUS-03 · Operatividad / Disponibilidad::POST /api/disponibilidad/evaluar inválida → 422",
+                        "id": "8e099ba50a5216061d6c8d2c6ce496a1",
+                        "passes": 14,
+                        "fails": 0
+                    },
+                    "POST /api/disponibilidad/evaluar inválida → 422 · sin HTTP 500": {
+                        "name": "POST /api/disponibilidad/evaluar inválida → 422 · sin HTTP 500",
+                        "path": "::CUS-03 · Operatividad / Disponibilidad::POST /api/disponibilidad/evaluar inválida → 422 · sin HTTP 500",
+                        "id": "c0defb52cabdabe342ee6fafc81612d4",
+                        "passes": 14,
+                        "fails": 0
+                    }
+                }
+            },
+            "CUS-04 · Transporte": {
+                "groups": {},
+                "checks": {
+                    "GET /transporte/calcular (web turista) → 200": {
+                        "id": "d7ae9ec4e74b87787438c6efff86f548",
+                        "passes": 11,
+                        "fails": 0,
+                        "name": "GET /transporte/calcular (web turista) → 200",
+                        "path": "::CUS-04 · Transporte::GET /transporte/calcular (web turista) → 200"
+                    },
+                    "GET /transporte/calcular (web turista) → 200 · sin HTTP 500": {
+                        "fails": 0,
+                        "name": "GET /transporte/calcular (web turista) → 200 · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::GET /transporte/calcular (web turista) → 200 · sin HTTP 500",
+                        "id": "251d0559878cd8ce3f1045fc9f2acdf1",
+                        "passes": 11
+                    },
+                    "POST transporte BUS_COLECTIVO → total 70": {
+                        "name": "POST transporte BUS_COLECTIVO → total 70",
+                        "path": "::CUS-04 · Transporte::POST transporte BUS_COLECTIVO → total 70",
+                        "id": "58a684f20e558baf263c9ec9d7be476f",
+                        "passes": 9,
+                        "fails": 0
+                    },
+                    "POST transporte BUS_COLECTIVO → total 70 · sin HTTP 500": {
+                        "id": "0d9efa1a691e2b1701d1126c98bf7466",
+                        "passes": 9,
+                        "fails": 0,
+                        "name": "POST transporte BUS_COLECTIVO → total 70 · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::POST transporte BUS_COLECTIVO → total 70 · sin HTTP 500"
+                    },
+                    "POST transporte TREN → total 220": {
+                        "path": "::CUS-04 · Transporte::POST transporte TREN → total 220",
+                        "id": "cccfb2bc06c77d9d179bbd0a8855679b",
+                        "passes": 8,
+                        "fails": 0,
+                        "name": "POST transporte TREN → total 220"
+                    },
+                    "POST transporte TREN → total 220 · sin HTTP 500": {
+                        "name": "POST transporte TREN → total 220 · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::POST transporte TREN → total 220 · sin HTTP 500",
+                        "id": "920807427a33af987e42b664f7c3dabc",
+                        "passes": 8,
+                        "fails": 0
+                    },
+                    "POST transporte PRIVADO → tarifa fija 150": {
+                        "name": "POST transporte PRIVADO → tarifa fija 150",
+                        "path": "::CUS-04 · Transporte::POST transporte PRIVADO → tarifa fija 150",
+                        "id": "f75bd110b09b001550c8c5104a95005d",
+                        "passes": 6,
+                        "fails": 0
+                    },
+                    "POST transporte PRIVADO → tarifa fija 150 · sin HTTP 500": {
+                        "name": "POST transporte PRIVADO → tarifa fija 150 · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::POST transporte PRIVADO → tarifa fija 150 · sin HTTP 500",
+                        "id": "c863c22e9b425b09c31a2cbaf7d59679",
+                        "passes": 6,
+                        "fails": 0
+                    },
+                    "POST transporte con 0 pasajeros → 422": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "POST transporte con 0 pasajeros → 422",
+                        "path": "::CUS-04 · Transporte::POST transporte con 0 pasajeros → 422",
+                        "id": "b05c574984aa3f031c8a1df0b164271d"
+                    },
+                    "POST transporte con 0 pasajeros → 422 · sin HTTP 500": {
+                        "id": "e322c2db6c147734aa76db8bedd8dcf0",
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "POST transporte con 0 pasajeros → 422 · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::POST transporte con 0 pasajeros → 422 · sin HTTP 500"
+                    },
+                    "POST transporte con tipo vacío → 422": {
+                        "id": "cb5cae54f53223922e2c10e49fc52846",
+                        "passes": 4,
+                        "fails": 0,
+                        "name": "POST transporte con tipo vacío → 422",
+                        "path": "::CUS-04 · Transporte::POST transporte con tipo vacío → 422"
+                    },
+                    "POST transporte con tipo vacío → 422 · sin HTTP 500": {
+                        "name": "POST transporte con tipo vacío → 422 · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::POST transporte con tipo vacío → 422 · sin HTTP 500",
+                        "id": "ebded57b65043147f40324fe33eb7936",
+                        "passes": 4,
+                        "fails": 0
+                    },
+                    "GET /api/sitios/machu-picchu/transporte-desde → status ok": {
+                        "name": "GET /api/sitios/machu-picchu/transporte-desde → status ok",
+                        "path": "::CUS-04 · Transporte::GET /api/sitios/machu-picchu/transporte-desde → status ok",
+                        "id": "fffc2562a875c5b2ad47fc6023b5f3af",
+                        "passes": 4,
+                        "fails": 0
+                    },
+                    "GET /api/sitios/machu-picchu/transporte-desde → status ok · sin HTTP 500": {
+                        "passes": 4,
+                        "fails": 0,
+                        "name": "GET /api/sitios/machu-picchu/transporte-desde → status ok · sin HTTP 500",
+                        "path": "::CUS-04 · Transporte::GET /api/sitios/machu-picchu/transporte-desde → status ok · sin HTTP 500",
+                        "id": "c09e56857312fc83a7ef5e535033f412"
+                    }
+                },
+                "name": "CUS-04 · Transporte",
+                "path": "::CUS-04 · Transporte",
+                "id": "5017c0d61568bfa679432bc13b3fef4f"
+            },
+            "CUS-05 · Cercanía GPS": {
+                "checks": {
+                    "GET /sitios/cercanos (web turista) → 200": {
+                        "passes": 4,
+                        "fails": 0,
+                        "name": "GET /sitios/cercanos (web turista) → 200",
+                        "path": "::CUS-05 · Cercanía GPS::GET /sitios/cercanos (web turista) → 200",
+                        "id": "476c0552edcc5e405fc7dd1d34c96c25"
+                    },
+                    "GET /sitios/cercanos (web turista) → 200 · sin HTTP 500": {
+                        "name": "GET /sitios/cercanos (web turista) → 200 · sin HTTP 500",
+                        "path": "::CUS-05 · Cercanía GPS::GET /sitios/cercanos (web turista) → 200 · sin HTTP 500",
+                        "id": "b287151d674473d90014a488177aaa7a",
+                        "passes": 4,
+                        "fails": 0
+                    },
+                    "POST /api/sitios/cercanos → resultados ordenados": {
+                        "name": "POST /api/sitios/cercanos → resultados ordenados",
+                        "path": "::CUS-05 · Cercanía GPS::POST /api/sitios/cercanos → resultados ordenados",
+                        "id": "4dc672187ea3ef015d813c09a7b39306",
+                        "passes": 3,
+                        "fails": 0
+                    },
+                    "POST /api/sitios/cercanos → resultados ordenados · sin HTTP 500": {
+                        "fails": 0,
+                        "name": "POST /api/sitios/cercanos → resultados ordenados · sin HTTP 500",
+                        "path": "::CUS-05 · Cercanía GPS::POST /api/sitios/cercanos → resultados ordenados · sin HTTP 500",
+                        "id": "a26e4fa708f3a4bfe31e2568cb71357c",
+                        "passes": 3
+                    },
+                    "GET /api/sitios/cercanos → mismo contrato": {
+                        "fails": 0,
+                        "name": "GET /api/sitios/cercanos → mismo contrato",
+                        "path": "::CUS-05 · Cercanía GPS::GET /api/sitios/cercanos → mismo contrato",
+                        "id": "a116b024417ce9927a35e6f0acbe1930",
+                        "passes": 3
+                    },
+                    "GET /api/sitios/cercanos → mismo contrato · sin HTTP 500": {
+                        "name": "GET /api/sitios/cercanos → mismo contrato · sin HTTP 500",
+                        "path": "::CUS-05 · Cercanía GPS::GET /api/sitios/cercanos → mismo contrato · sin HTTP 500",
+                        "id": "3c90523f5edddf1e0f070db9a8679d39",
+                        "passes": 3,
+                        "fails": 0
+                    },
+                    "POST /api/sitios/cercanos con latitud 100 → 422": {
+                        "name": "POST /api/sitios/cercanos con latitud 100 → 422",
+                        "path": "::CUS-05 · Cercanía GPS::POST /api/sitios/cercanos con latitud 100 → 422",
+                        "id": "f892cc5563528125c3e9e1b4d73a0262",
+                        "passes": 2,
+                        "fails": 0
+                    },
+                    "POST /api/sitios/cercanos con latitud 100 → 422 · sin HTTP 500": {
+                        "id": "d7694d85145241c2b31c5785f5f250b1",
+                        "passes": 2,
+                        "fails": 0,
+                        "name": "POST /api/sitios/cercanos con latitud 100 → 422 · sin HTTP 500",
+                        "path": "::CUS-05 · Cercanía GPS::POST /api/sitios/cercanos con latitud 100 → 422 · sin HTTP 500"
+                    }
+                },
+                "name": "CUS-05 · Cercanía GPS",
+                "path": "::CUS-05 · Cercanía GPS",
+                "id": "8385536fc9d1f2cb359760bd49048b64",
+                "groups": {}
+            },
+            "CUS-01 / CUS-06 · Aforo y Telemetría": {
+                "checks": {
+                    "GET /api/sitios/machu-picchu/aforo → nivel válido": {
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /api/sitios/machu-picchu/aforo → nivel válido",
+                        "id": "507af8ead70a372121bdbf2a954e03e3",
+                        "passes": 2,
+                        "fails": 0,
+                        "name": "GET /api/sitios/machu-picchu/aforo → nivel válido"
+                    },
+                    "GET /api/sitios/machu-picchu/aforo → nivel válido · sin HTTP 500": {
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /api/sitios/machu-picchu/aforo → nivel válido · sin HTTP 500",
+                        "id": "977e33813d4a94cf69222cad289195d9",
+                        "passes": 2,
+                        "fails": 0,
+                        "name": "GET /api/sitios/machu-picchu/aforo → nivel válido · sin HTTP 500"
+                    },
+                    "GET /api/sitios/machu-picchu/aforo-detalle → status ok": {
+                        "name": "GET /api/sitios/machu-picchu/aforo-detalle → status ok",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /api/sitios/machu-picchu/aforo-detalle → status ok",
+                        "id": "106976e823da248e00c88dd32e9a3e8f",
+                        "passes": 2,
+                        "fails": 0
+                    },
+                    "GET /api/sitios/machu-picchu/aforo-detalle → status ok · sin HTTP 500": {
+                        "name": "GET /api/sitios/machu-picchu/aforo-detalle → status ok · sin HTTP 500",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /api/sitios/machu-picchu/aforo-detalle → status ok · sin HTTP 500",
+                        "id": "0426012316d63cfa174460638988cdc7",
+                        "passes": 2,
+                        "fails": 0
+                    },
+                    "GET /api/sitios/1/telemetria → DTO válido": {
+                        "name": "GET /api/sitios/1/telemetria → DTO válido",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /api/sitios/1/telemetria → DTO válido",
+                        "id": "975560607777f7cf8dd21b970e1bbead",
+                        "passes": 2,
+                        "fails": 0
+                    },
+                    "GET /api/sitios/1/telemetria → DTO válido · sin HTTP 500": {
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /api/sitios/1/telemetria → DTO válido · sin HTTP 500",
+                        "id": "11ee4f856a361d889d8ac9a84a4023ce",
+                        "passes": 2,
+                        "fails": 0,
+                        "name": "GET /api/sitios/1/telemetria → DTO válido · sin HTTP 500"
+                    },
+                    "GET /sitios/telemetria (web admin) → 200": {
+                        "name": "GET /sitios/telemetria (web admin) → 200",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /sitios/telemetria (web admin) → 200",
+                        "id": "bcfa0a507b42ac74cb2bd6e2337cf38c",
+                        "passes": 2,
+                        "fails": 0
+                    },
+                    "GET /sitios/telemetria (web admin) → 200 · sin HTTP 500": {
+                        "passes": 2,
+                        "fails": 0,
+                        "name": "GET /sitios/telemetria (web admin) → 200 · sin HTTP 500",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /sitios/telemetria (web admin) → 200 · sin HTTP 500",
+                        "id": "3347b34b29d152778f32881bd22247bb"
+                    },
+                    "GET /admin/sitios (web admin) → 200": {
+                        "name": "GET /admin/sitios (web admin) → 200",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /admin/sitios (web admin) → 200",
+                        "id": "ff6e8d748cff189a5ae0dce6f15131bf",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "GET /admin/sitios (web admin) → 200 · sin HTTP 500": {
+                        "name": "GET /admin/sitios (web admin) → 200 · sin HTTP 500",
+                        "path": "::CUS-01 / CUS-06 · Aforo y Telemetría::GET /admin/sitios (web admin) → 200 · sin HTTP 500",
+                        "id": "9c66db4ed62522fe1acd8bf18238daa0",
+                        "passes": 1,
+                        "fails": 0
+                    }
+                },
+                "name": "CUS-01 / CUS-06 · Aforo y Telemetría",
+                "path": "::CUS-01 / CUS-06 · Aforo y Telemetría",
+                "id": "fb414a747d31e16357af638bcbf39bb0",
+                "groups": {}
+            },
+            "Reseñas · CUS-02 (solo lectura)": {
+                "name": "Reseñas · CUS-02 (solo lectura)",
+                "path": "::Reseñas · CUS-02 (solo lectura)",
+                "id": "65721e28f32f165040fde8ff52c725f6",
+                "groups": {},
+                "checks": {
+                    "GET /sitios/1/resenas → 200": {
+                        "name": "GET /sitios/1/resenas → 200",
+                        "path": "::Reseñas · CUS-02 (solo lectura)::GET /sitios/1/resenas → 200",
+                        "id": "963e934dd69b1925dc19c0ec39c1b188",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "GET /sitios/1/resenas → 200 · sin HTTP 500": {
+                        "id": "d26cbe93e13faa6712bb5333d57b92bd",
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "GET /sitios/1/resenas → 200 · sin HTTP 500",
+                        "path": "::Reseñas · CUS-02 (solo lectura)::GET /sitios/1/resenas → 200 · sin HTTP 500"
+                    }
+                }
+            }
+        },
+        "checks": {}
+    }
+}
