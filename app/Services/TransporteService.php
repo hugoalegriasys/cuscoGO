@@ -25,11 +25,11 @@ class TransporteService implements TransporteServiceInterface
     /**
      * Calcula el costo total del servicio de transporte turístico.
      *
-     * @param string $tipoServicio Tipo de servicio (BUS_COLECTIVO, TREN, PRIVADO)
-     * @param int $pasajeros Cantidad de pasajeros
-     * @param float $precioUnitario Precio por persona o por vehículo
+     * @param  string  $tipoServicio  Tipo de servicio (BUS_COLECTIVO, TREN, PRIVADO)
+     * @param  int  $pasajeros  Cantidad de pasajeros
+     * @param  float  $precioUnitario  Precio por persona o por vehículo
      * @return float Costo total del transporte
-     * 
+     *
      * @throws InvalidArgumentException Si alguna validación falla
      */
     public function calcularCostoTransporte(string $tipoServicio, int $pasajeros, float $precioUnitario): float
@@ -42,7 +42,7 @@ class TransporteService implements TransporteServiceInterface
         }
 
         // 2. Validar que el tipo de transporte sea reconocido
-        if (!in_array($tipoLimpio, $this->tiposServicioValidos, true)) {
+        if (! in_array($tipoLimpio, $this->tiposServicioValidos, true)) {
             throw new InvalidArgumentException('Tipo de transporte no reconocido');
         }
 
@@ -72,7 +72,7 @@ class TransporteService implements TransporteServiceInterface
                 'nombre' => 'Bus Colectivo Cusco – Ollantaytambo',
                 'descripcion' => 'Salida diaria desde el terminal terrestre de Cusco hacia el Valle Sagrado.',
                 'tipo_servicio' => self::BUS_COLECTIVO,
-                'precio_unitario' => 35.0,
+                'precio_unitario' => 15.0,
             ],
             [
                 'nombre' => 'Tren Turístico Ollantaytambo – Machu Picchu',
@@ -84,7 +84,7 @@ class TransporteService implements TransporteServiceInterface
                 'nombre' => 'Transporte Privado Valle Sagrado',
                 'descripcion' => 'Vehículo privado para recorrer Pisac, Ollantaytambo y Chinchero.',
                 'tipo_servicio' => self::PRIVADO,
-                'precio_unitario' => 150.0,
+                'precio_unitario' => 45.0,
             ],
         ];
     }

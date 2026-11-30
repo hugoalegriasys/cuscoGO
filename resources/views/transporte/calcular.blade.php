@@ -122,7 +122,7 @@
                                         id="precio_unitario"
                                         name="precio_unitario"
                                         data-cy="precio-unitario"
-                                        value="{{ old('precio_unitario', '35.00') }}"
+                                        value="{{ old('precio_unitario', '1.00') }}"
                                         min="0"
                                         step="0.01"
                                         inputmode="decimal"

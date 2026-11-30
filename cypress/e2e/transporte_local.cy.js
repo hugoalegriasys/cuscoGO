@@ -1,117 +1,86 @@
-/**
- * Pruebas End-to-End de CUS-04 con Cypress.
- * Ejecutan el flujo real en el navegador contra http://127.0.0.1:8000: cargan la vista,
- * interactúan con los campos marcados con data-cy y comprueban los tres estados de la tarjeta.
- * Detectan fallos que PHPUnit no ve: JavaScript del selector rápido, CSRF, redirects y estilos.
- */
+/// <reference types="cypress" />
 
-const PAGINA_TRANSPORTE = '/transporte/calcular';
+describe('CUS-04 - Cotizacion de transporte local', () => {
+  beforeEach(() => {
+    cy.loginComoTurista();
+    cy.visit('/transporte/calcular');
+  });
 
-const SELECTOR_FORMULARIO = '[data-cy="form-transporte"]';
-const SELECTOR_RUTA = '[data-cy="ruta-referencia"]';
-const SELECTOR_TIPO = '[data-cy="tipo-servicio"]';
-const SELECTOR_PASAJEROS = '[data-cy="pasajeros"]';
-const SELECTOR_PRECIO = '[data-cy="precio-unitario"]';
-const SELECTOR_BTN_CALCULAR = '[data-cy="btn-calcular"]';
-const SELECTOR_RESULTADO = '[data-cy="resultado-container"]';
-const SELECTOR_BADGE = '[data-cy="badge-resultado"]';
-const SELECTOR_COSTO = '[data-cy="costo-total"]';
-const SELECTOR_MENSAJE = '[data-cy="mensaje-resultado"]';
-
-const abrirFormulario = () => {
-    cy.visit(PAGINA_TRANSPORTE);
-
-    cy.get(SELECTOR_FORMULARIO).should('be.visible');
-    cy.get(SELECTOR_RUTA).should('be.visible');
-    cy.get(SELECTOR_TIPO).should('be.visible');
-    cy.get(SELECTOR_PASAJEROS).should('be.visible');
-    cy.get(SELECTOR_PRECIO).should('be.visible');
-    cy.get(SELECTOR_BTN_CALCULAR).should('be.visible');
-};
-
-const escribirCampo = (selector, valor) => {
-    cy.get(selector).should('be.visible').clear().type(String(valor));
-    cy.get(selector).should('have.value', String(valor));
-};
-
-const calcular = (tipo, pasajeros, precio) => {
-    cy.get(SELECTOR_TIPO).select(tipo);
-    escribirCampo(SELECTOR_PASAJEROS, pasajeros);
-    escribirCampo(SELECTOR_PRECIO, precio);
-    cy.get(SELECTOR_BTN_CALCULAR).should('be.visible').click();
-};
-
-describe('CUS-04: Cálculo del Costo del Transporte Turístico', () => {
-    beforeEach(() => {
-        cy.loginComoTurista();
-    });
-
+  it('CA-01: calcula el costo del bus colectivo interurbano', () => {
     /**
-     * Given: El navegador abre el formulario de cálculo en /transporte/calcular con la ruta, el tipo, los pasajeros y el precio visibles.
-     * When: El usuario elige BUS_COLECTIVO, escribe 2 pasajeros y S/ 35, y pulsa Calcular.
-     * Then: La tarjeta muestra el badge "COBRO POR PASAJERO", el total "S/ 70.00" y el mensaje "Bus Colectivo".
-     * Importancia: Comprueba que el formulario envía, el servidor responde y la tarjeta se actualiza de verdad.
+     * Propósito: verificar el cálculo web del bus interurbano con tarifa real de S/ 15.00.
+     * Escenario: dos pasajeros cotizan un bus colectivo hacia el Valle Sagrado.
+     * Given: `BUS_COLECTIVO`, 2 pasajeros y precio unitario 15.00.
+     * When: se envía el formulario y se espera la tarjeta de resultado.
+     * Then: el badge es `COBRO POR PASAJERO` y el total es `S/ 30.00`.
+     * Importancia: cubre el flujo principal con tarifa interurbana por pasajero.
      */
-    it('CA-01: calcula el costo de BUS_COLECTIVO por pasajero', () => {
-        abrirFormulario();
+    cy.get('[data-cy="tipo-servicio"]').select('BUS_COLECTIVO');
+    cy.get('[data-cy="pasajeros"]').clear().type('2');
+    cy.get('[data-cy="precio-unitario"]').clear().type('15.00');
 
-        calcular('BUS_COLECTIVO', 2, 35);
+    cy.get('form').contains('button', 'Calcular costo total').click();
 
-        cy.get(SELECTOR_RESULTADO).should('be.visible');
-        cy.get(SELECTOR_BADGE).should('contain.text', 'COBRO POR PASAJERO');
-        cy.get(SELECTOR_COSTO).should('contain.text', 'S/ 70.00');
-        cy.get(SELECTOR_MENSAJE).should('contain.text', 'Bus Colectivo');
-    });
+    cy.get('[data-cy="badge-resultado"]').should('contain', 'COBRO POR PASAJERO');
+    cy.get('[data-cy="costo-total"]').should('contain', 'S/ 30.00');
+  });
 
+  it('CA-02: calcula el costo del transporte privado como tarifa fija', () => {
     /**
-     * Given: El formulario de cálculo está abierto y el selector de tipo de servicio permite elegir el servicio privado.
-     * When: El usuario elige PRIVADO, escribe 3 pasajeros y S/ 150, y pulsa Calcular.
-     * Then: La tarjeta muestra el badge "TARIFA FIJA POR VEHÍCULO" y el total "S/ 150.00" sin multiplicar por los pasajeros.
-     * Importancia: Previene que el usuario vea un sobrecobro aunque la lógica unitaria sea correcta.
+     * Propósito: verificar que el transporte privado aplique la tarifa fija de S/ 45.00.
+     * Escenario: tres pasajeros cotizan un vehículo privado.
+     * Given: `PRIVADO`, 3 pasajeros y precio base 45.00.
+     * When: se envía el formulario y se espera la tarjeta de resultado.
+     * Then: el badge es `TARIFA FIJA POR VEHÍCULO` y el total es `S/ 45.00`.
+     * Importancia: garantiza que la tarifa no se multiplique por pasajero.
      */
-    it('CA-02: calcula PRIVADO como tarifa fija por vehículo', () => {
-        abrirFormulario();
+    cy.get('[data-cy="tipo-servicio"]').select('PRIVADO');
+    cy.get('[data-cy="pasajeros"]').clear().type('3');
+    cy.get('[data-cy="precio-unitario"]').clear().type('45.00');
 
-        calcular('PRIVADO', 3, 150);
+    cy.get('form').contains('button', 'Calcular costo total').click();
 
-        cy.get(SELECTOR_RESULTADO).should('be.visible');
-        cy.get(SELECTOR_BADGE).should('contain.text', 'TARIFA FIJA POR VEHÍCULO');
-        cy.get(SELECTOR_COSTO).should('contain.text', 'S/ 150.00');
-    });
+    cy.get('[data-cy="badge-resultado"]').should('contain', 'TARIFA FIJA POR VEHÍCULO');
+    cy.get('[data-cy="costo-total"]').should('contain', 'S/ 45.00');
+  });
 
+  it('CA-03: autorrellena la tarifa del tren desde el selector rapido', () => {
     /**
-     * Given: El formulario de cálculo está abierto y el selector rápido de ruta ofrece la opción "tren".
-     * When: El usuario selecciona la ruta "tren" (que autorrellena TREN y 220.00), escribe 2 pasajeros y pulsa Calcular.
-     * Then: La tarjeta muestra el resultado con el total "S/ 440.00".
-     * Importancia: Detecta scripts roto o atributos data-* desalineados que dejarían al usuario completando todo a mano.
+     * Propósito: verificar que la ruta de referencia del tren cargue su tarifa real de S/ 220.00.
+     * Escenario: se elige "Tren Turístico Ollantaytambo – Machu Picchu" y se calculan 2 pasajeros.
+     * Given: opción rápida `tren` con `TREN` y `220.00`, y 2 pasajeros.
+     * When: se selecciona la ruta y se envía el formulario.
+     * Then: los campos se autorrellenan y el total es `S/ 440.00` con badge `COBRO POR PASAJERO`.
+     * Importancia: cubre la integración entre el selector rápido y el cálculo.
      */
-    it('CA-03: autorrellena modalidad y tarifa con el selector rápido de ruta', () => {
-        abrirFormulario();
+    cy.get('[data-cy="ruta-referencia"]').select('tren');
 
-        cy.get(SELECTOR_RUTA).select('tren');
-        cy.get(SELECTOR_TIPO).should('have.value', 'TREN');
-        cy.get(SELECTOR_PRECIO).should('have.value', '220.00');
+    cy.get('[data-cy="tipo-servicio"]').should('have.value', 'TREN');
+    cy.get('[data-cy="precio-unitario"]').should('have.value', '220.00');
 
-        escribirCampo(SELECTOR_PASAJEROS, 2);
-        cy.get(SELECTOR_BTN_CALCULAR).should('be.visible').click();
+    cy.get('[data-cy="pasajeros"]').clear().type('2');
+    cy.get('form').contains('button', 'Calcular costo total').click();
 
-        cy.get(SELECTOR_RESULTADO).should('be.visible');
-        cy.get(SELECTOR_COSTO).should('contain.text', 'S/ 440.00');
-    });
+    cy.get('[data-cy="badge-resultado"]').should('contain', 'COBRO POR PASAJERO');
+    cy.get('[data-cy="costo-total"]').should('contain', 'S/ 440.00');
+  });
 
+  it('CA-04: muestra un error de validacion cuando los pasajeros son cero', () => {
     /**
-     * Given: El formulario de cálculo está abierto y la tarjeta derecha espera el resultado de la cotización.
-     * When: El usuario elige BUS_COLECTIVO, escribe 0 pasajeros y S/ 35, y pulsa Calcular.
-     * Then: La tarjeta muestra el badge "ERROR DE VALIDACIÓN" y el mensaje "La cantidad de pasajeros debe ser mayor a cero".
-     * Importancia: Evita que el formulario parezca no hacer nada o que el mensaje quede solo en la consola.
+     * Propósito: verificar el mensaje de validación cuando no hay pasajeros.
+     * Escenario: bus colectivo urbano con 0 pasajeros y tarifa de S/ 1.00.
+     * Given: `BUS_COLECTIVO`, 0 pasajeros y precio unitario 1.00.
+     * When: se envía el formulario y se espera la tarjeta de error.
+     * Then: el badge es `ERROR DE VALIDACIÓN` y se muestra `La cantidad de pasajeros debe ser mayor a cero`.
+     * Importancia: valida el feedback visible al usuario antes de calcular.
      */
-    it('CA-04: muestra error de validación con pasajeros en cero', () => {
-        abrirFormulario();
+    cy.get('[data-cy="tipo-servicio"]').select('BUS_COLECTIVO');
+    cy.get('[data-cy="pasajeros"]').clear().type('0');
+    cy.get('[data-cy="precio-unitario"]').clear().type('1.00');
 
-        calcular('BUS_COLECTIVO', 0, 35);
+    cy.get('form').contains('button', 'Calcular costo total').click();
 
-        cy.get(SELECTOR_RESULTADO).should('be.visible');
-        cy.get(SELECTOR_BADGE).should('contain.text', 'ERROR DE VALIDACIÓN');
-        cy.get(SELECTOR_MENSAJE).should('contain.text', 'La cantidad de pasajeros debe ser mayor a cero');
-    });
+    cy.get('[data-cy="badge-resultado"]').should('contain', 'ERROR DE VALIDACIÓN');
+    cy.contains('La cantidad de pasajeros debe ser mayor a cero').should('be.visible');
+  });
 });

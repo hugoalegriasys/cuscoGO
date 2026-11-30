@@ -36,6 +36,7 @@ class CalcularCostoTransporteRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'tipo_servicio.required' => 'El tipo de servicio de transporte es obligatorio.',
             'tipo_servicio.in' => 'Tipo de transporte no reconocido',
             'pasajeros.min' => 'La cantidad de pasajeros debe ser mayor a cero',
             'precio_unitario.min' => 'El precio unitario debe ser un monto válido mayor o igual a cero',

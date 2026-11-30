@@ -141,9 +141,11 @@ No se aplica `strtoupper()`: las comparaciones son sensibles a mayúsculas despu
 
 | Modalidad | Cálculo | Ejemplo | Resultado | Modalidad de cobro en la respuesta |
 |---|---|---|---|---|
-| `BUS_COLECTIVO` | `precioUnitario * pasajeros` | 2 × S/ 35.00 | S/ 70.00 | `COBRO POR PASAJERO` |
+| `BUS_COLECTIVO` | `precioUnitario * pasajeros` | 2 × S/ 15.00 | S/ 30.00 | `COBRO POR PASAJERO` |
 | `TREN` | `precioUnitario * pasajeros` | 1 × S/ 220.00 | S/ 220.00 | `COBRO POR PASAJERO` |
-| `PRIVADO` | `precioUnitario` (fijo) | 3 pasajeros, S/ 150.00 | S/ 150.00 | `TARIFA FIJA POR VEHÍCULO` |
+| `PRIVADO` | `precioUnitario` (fijo) | 3 pasajeros, S/ 45.00 | S/ 45.00 | `TARIFA FIJA POR VEHÍCULO` |
+
+`TELEFERICO` no forma parte del catálogo: aunque se envíe con un precio como S/ 40.00, la validación responde con `Tipo de transporte no reconocido`.
 
 ### Estructura del resultado en sesión (`resultado_transporte`)
 
@@ -167,7 +169,7 @@ No se aplica `strtoupper()`: las comparaciones son sensibles a mayúsculas despu
 {
   "tipo_servicio": "BUS_COLECTIVO",
   "pasajeros": 2,
-  "precio_unitario": 35.00
+  "precio_unitario": 15.00
 }
 ```
 
@@ -179,8 +181,8 @@ No se aplica `strtoupper()`: las comparaciones son sensibles a mayúsculas despu
   "data": {
     "tipo_servicio": "BUS_COLECTIVO",
     "pasajeros": 2,
-    "precio_unitario": 35.0,
-    "costo_total": 70.0,
+    "precio_unitario": 15.0,
+    "costo_total": 30.0,
     "modalidad_cobro": "COBRO POR PASAJERO"
   }
 }
@@ -197,13 +199,15 @@ No se aplica `strtoupper()`: las comparaciones son sensibles a mayúsculas despu
 }
 ```
 
+Si `tipo_servicio` llega vacío, la respuesta `422` usa `El tipo de servicio de transporte es obligatorio.` en lugar del mensaje genérico de `"required"`.
+
 ### Visualización en la vista Blade
 
 La vista replica la estética editorial de CUS-03: fondo piedra cálido (`bg-surface`), tarjetas blancas con borde arena (`bg-surface-container-lowest` / `border-surface-container-highest`), verde bosque andino (`#1E4D3B` vía `bg-primary` / `text-primary-container`) y acentos terracota (`#A0401D`), sin menús de navegación adicionales.
 
 - **Selector rápido:** al elegir una ruta se autorrellenan `tipo_servicio` y `precio_unitario` desde los atributos `data-tipo` y `data-precio` de la opción.
 - **Estado inicial:** tarjeta *"Sin cálculo todavía"* con la instrucción de uso.
-- **Estado resultado:** monto grande `S/ 70.00`, badge de modalidad y desglose 2×2 (Tipo de servicio, Cantidad de pasajeros, Tarifa unitaria/base, Total a pagar).
+- **Estado resultado:** monto grande `S/ 30.00`, badge de modalidad y desglose 2×2 (Tipo de servicio, Cantidad de pasajeros, Tarifa unitaria/base, Total a pagar).
 - **Estado error:** aviso superior *"Revisa los datos ingresados:"*, tarjeta terracota suave con badge `ERROR DE VALIDACIÓN` y el listado de errores.
 - **Envío:** el botón *"Calcular costo total"* cambia a *"Calculando..."* y se deshabilita.
 
@@ -215,11 +219,11 @@ CUS-04 no introduce tablas, migraciones ni modelos: los precios se reciben en la
 
 | Ruta | Modalidad | Tarifa de referencia |
 |---|---|---|
-| Bus Colectivo Cusco – Ollantaytambo | `BUS_COLECTIVO` | S/ 35.00 |
+| Bus Colectivo Cusco – Ollantaytambo | `BUS_COLECTIVO` | S/ 15.00 |
 | Tren Turístico Ollantaytambo – Machu Picchu | `TREN` | S/ 220.00 |
-| Transporte Privado Valle Sagrado | `PRIVADO` | S/ 150.00 |
+| Transporte Privado Valle Sagrado | `PRIVADO` | S/ 45.00 |
 
-Estas tarifas son solo valores precargados en el formulario; el servidor recalcula siempre el costo con el `precio_unitario` efectivamente enviado. Una futura administración de tarifas en base de datos (CUS-08) debe conservar la firma del servicio y los mensajes de excepción aquí documentados.
+Estas tarifas son solo valores precargados en el selector rápido; el campo `precio_unitario` inicia en S/ 1.00 para el bus urbano. El servidor recalcula siempre el costo con el `precio_unitario` efectivamente enviado. Una futura administración de tarifas en base de datos (CUS-08) debe conservar la firma del servicio y los mensajes de excepción aquí documentados.
 
 ## 6. Escenarios verificados en pruebas automatizadas
 
@@ -227,31 +231,31 @@ Estas tarifas son solo valores precargados en el formulario; el servidor recalcu
 
 | Escenario | Acción | Resultado esperado |
 |---|---|---|
-| CA-01 | `BUS_COLECTIVO`, 2 pasajeros, S/ 35.00 | Badge `COBRO POR PASAJERO` y `S/ 70.00` |
-| CA-02 | `PRIVADO`, 3 pasajeros, S/ 150.00 | Badge `TARIFA FIJA POR VEHÍCULO` y `S/ 150.00` |
+| CA-01 | `BUS_COLECTIVO`, 2 pasajeros, S/ 15.00 | Badge `COBRO POR PASAJERO` y `S/ 30.00` |
+| CA-02 | `PRIVADO`, 3 pasajeros, S/ 45.00 | Badge `TARIFA FIJA POR VEHÍCULO` y `S/ 45.00` |
 | CA-03 | Seleccionar ruta `tren` en el selector rápido | Autorrelleno `TREN` / `220.00`; 2 pasajeros → `S/ 440.00` |
-| CA-04 | `BUS_COLECTIVO`, 0 pasajeros | Badge `ERROR DE VALIDACIÓN` y mensaje de pasajeros |
+| CA-04 | `BUS_COLECTIVO`, 0 pasajeros, S/ 1.00 | Badge `ERROR DE VALIDACIÓN` y mensaje de pasajeros |
 
 ### PHPUnit — Unit (`TransporteServiceTest`, 9 pruebas)
 
-Conserva los 6 casos originales (bus, tren, privado, pasajeros 0, pasajeros negativos, tipo no reconocido) y agrega: precio decimal `35.50 × 3 = 106.50`, precio negativo con su excepción exacta y tipo con espacios `' TREN '` → `220.0`.
+Conserva los 6 casos originales (bus, tren, privado, pasajeros 0, pasajeros negativos, tipo no reconocido) y agrega: precio decimal interurbano `12.50 × 3 = 37.50`, precio negativo con su excepción exacta y tipo con espacios `' TREN '` → `220.0`. El tipo no reconocido es `TELEFERICO` con precio `40.00`; la tarifa urbana del bus es `1.00`, la del tren `220.00` y la del privado `45.00`.
 
-### PHPUnit — Feature (`TransporteFeatureTest`, 11 pruebas)
+### PHPUnit — Feature (`TransporteFeatureTest`, 12 pruebas)
 
-- Render de `/transporte/calcular` con las opciones de modalidad y las rutas de referencia.
-- Cálculo web para `BUS_COLECTIVO` (70.00), `TREN` (220.00 con desglose en vista) y `PRIVADO` (150.00, tarifa fija).
-- Validaciones web: pasajeros `0`, pasajeros `-2`, `HELICOPTERO` y precio `-10`.
-- API: `200` con `status: "ok"` y las 5 claves de `data`; `422` ante datos inválidos; `200` con tarifa fija para `PRIVADO`.
+- Render de `/transporte/calcular` con las opciones de modalidad, las rutas de referencia y la tarifa inicial `1.00`; sin `HELICOPTERO` ni `TELEFERICO`.
+- Cálculo web para `BUS_COLECTIVO` (2.00), `TREN` (220.00 con desglose en vista) y `PRIVADO` (45.00, tarifa fija).
+- Validaciones web: pasajeros `0`, pasajeros `-2`, `TELEFERICO`, `tipo_servicio` vacío con mensaje en español y precio `-10`.
+- API: `200` con `status: "ok"` y las claves de `data`; `422` ante datos inválidos; `200` con tarifa fija para `PRIVADO` (45.00) y cálculo interurbano (2 × 15.00 = 30.00).
 
-Resultado global de la suite: **171 pruebas PHPUnit passing (502 assertions)** y **17/17 escenarios Cypress passing** (4 specs: CUS-03, CUS-04, CUS-05 y CUS-06), más `npm run build` exitoso.
+Resultado global de la suite: **231 pruebas PHPUnit passing (773 assertions)** y **26/26 escenarios Cypress passing** (7 specs), más `npm run build` exitoso.
 
 ## 7. Casos de prueba funcionales para QA / Jira
 
 | ID | Título | Precondición | Pasos | Resultado esperado | Evidencia |
 |---|---|---|---|---|---|
-| CP-CUSCOGO-009 | Cotizar bus colectivo | Acceso a `/transporte/calcular` | Elegir `BUS_COLECTIVO`, ingresar 2 pasajeros y S/ 35.00, presionar "Calcular costo total" | Tarjeta con `COBRO POR PASAJERO` y total `S/ 70.00`; desglose 2×2 completo | Captura de tarjeta de resultado |
+| CP-CUSCOGO-009 | Cotizar bus colectivo | Acceso a `/transporte/calcular` | Elegir `BUS_COLECTIVO`, ingresar 2 pasajeros y S/ 15.00, presionar "Calcular costo total" | Tarjeta con `COBRO POR PASAJERO` y total `S/ 30.00`; desglose 2×2 completo | Captura de tarjeta de resultado |
 | CP-CUSCOGO-010 | Cotizar tren con selector rápido | Acceso a `/transporte/calcular` | Elegir ruta "Tren Turístico Ollantaytambo – Machu Picchu", verificar autorrelleno, ingresar 2 pasajeros y calcular | `tipo_servicio = TREN`, `precio_unitario = 220.00`, badge `COBRO POR PASAJERO`, total `S/ 440.00` | Captura del autorrelleno y del resultado |
-| CP-CUSCOGO-011 | Cotizar transporte privado | Acceso a `/transporte/calcular` | Elegir `PRIVADO`, ingresar 3 pasajeros y S/ 150.00, calcular | Badge `TARIFA FIJA POR VEHÍCULO`, total `S/ 150.00` (no se multiplica por pasajeros) | Captura de tarjeta de resultado |
+| CP-CUSCOGO-011 | Cotizar transporte privado | Acceso a `/transporte/calcular` | Elegir `PRIVADO`, ingresar 3 pasajeros y S/ 45.00, calcular | Badge `TARIFA FIJA POR VEHÍCULO`, total `S/ 45.00` (no se multiplica por pasajeros) | Captura de tarjeta de resultado |
 | CP-CUSCOGO-012 | Validar pasajeros en cero | Acceso a `/transporte/calcular` | Ingresar 0 en pasajeros y calcular | Aviso "Revisa los datos ingresados:", badge `ERROR DE VALIDACIÓN`, mensaje `La cantidad de pasajeros debe ser mayor a cero` | Captura de tarjeta de error |
 
 **Comandos de ejecución:**
