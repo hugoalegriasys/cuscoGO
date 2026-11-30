@@ -56,6 +56,7 @@ final class FlujoUnificadoTest extends TestCase
         $respuesta->assertOk()
             ->assertViewIs('inicio.index')
             ->assertSee('leaflet.js', false)
+            ->assertSee('tile.openstreetmap.org', false)
             ->assertSee('data-cy="mapa-sitios"', false)
             ->assertSee('data-cy="tarjeta-ruta"', false)
             ->assertSee('data-cy="btn-ruta-sitio"', false)
