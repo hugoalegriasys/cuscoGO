@@ -247,7 +247,7 @@ Conserva los 6 casos originales (bus, tren, privado, pasajeros 0, pasajeros nega
 - Validaciones web: pasajeros `0`, pasajeros `-2`, `TELEFERICO`, `tipo_servicio` vacío con mensaje en español y precio `-10`.
 - API: `200` con `status: "ok"` y las claves de `data`; `422` ante datos inválidos; `200` con tarifa fija para `PRIVADO` (45.00) y cálculo interurbano (2 × 15.00 = 30.00).
 
-Resultado global de la suite: **231 pruebas PHPUnit passing (773 assertions)** y **26/26 escenarios Cypress passing** (7 specs), más `npm run build` exitoso.
+Resultado global de la suite: **231 pruebas PHPUnit passing (776 assertions)** y **27/27 escenarios Cypress passing** (8 specs), más `npm run build` exitoso.
 
 ## 7. Casos de prueba funcionales para QA / Jira
 
